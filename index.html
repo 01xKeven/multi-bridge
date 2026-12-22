@@ -164,11 +164,34 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: #ffffff;
-      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      background: linear-gradient(135deg, #10b981, #0ea5e9, #10b981);
+      background-size: 220% 220%;
       transform: rotate(45deg);
       box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
+      overflow: hidden;
       pointer-events: none;
       z-index: 2;
+      animation: newGlow 2.8s ease-in-out infinite, newGrad 4s ease-in-out infinite;
+    }
+    .ribbon-new::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+      transform: translateX(-140%);
+      animation: newShimmer 2.8s ease-in-out infinite;
+    }
+    @keyframes newShimmer {
+      0%, 45% { transform: translateX(-140%); }
+      100% { transform: translateX(140%); }
+    }
+    @keyframes newGlow {
+      0%, 100% { box-shadow: 0 6px 18px rgba(16, 185, 129, 0.42); }
+      50% { box-shadow: 0 6px 24px rgba(14, 165, 233, 0.78), 0 0 12px rgba(16, 185, 129, 0.55); }
+    }
+    @keyframes newGrad {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
     }
     .card:hover {
       transform: translateY(-4px);
@@ -236,7 +259,7 @@
       .top { margin-bottom: 24px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .kofi-pill, .kofi-pill::after, .kofi-ico, .kofi-heart, .kofi-bubble { animation: none !important; }
+      .kofi-pill, .kofi-pill::after, .kofi-ico, .kofi-heart, .kofi-bubble, .ribbon-new, .ribbon-new::after { animation: none !important; }
       .kofi-bubble { opacity: .55; }
     }
   </style>
