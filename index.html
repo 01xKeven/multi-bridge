@@ -141,6 +141,7 @@
     }
     .card {
       position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       background: var(--card);
@@ -150,6 +151,24 @@
       backdrop-filter: blur(12px);
       box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.72);
       transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .ribbon-new {
+      position: absolute;
+      top: 18px;
+      right: -34px;
+      width: 128px;
+      padding: 5px 0;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      transform: rotate(45deg);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
+      pointer-events: none;
+      z-index: 2;
     }
     .card:hover {
       transform: translateY(-4px);
@@ -254,6 +273,7 @@
       </article>
 
       <article class="card cp">
+        <span class="ribbon-new">Nuevo</span>
         <div class="head">
           <img class="logo" src="https://control-parental-imdb.control-parental.workers.dev/icon.png" alt="Control Parental IMDb">
           <h2>Control Parental IMDb</h2>
