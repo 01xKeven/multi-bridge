@@ -20,7 +20,10 @@
       font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--ink);
       min-height: 100vh;
-      padding: 36px 18px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 18px;
       background:
         radial-gradient(900px 440px at 14% -8%, rgba(123, 92, 255, 0.24), transparent 60%),
         radial-gradient(840px 440px at 88% 4%, rgba(59, 130, 246, 0.20), transparent 58%),
@@ -28,7 +31,7 @@
         var(--bg);
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 820px; margin: 0 auto; }
+    .wrap { width: 100%; max-width: 820px; margin: 0 auto; }
 
     /* Header */
     .top {
@@ -255,7 +258,7 @@
           <img class="logo" src="https://control-parental-imdb.control-parental.workers.dev/icon.png" alt="Control Parental IMDb">
           <h2>Control Parental IMDb</h2>
         </div>
-        <p class="desc">Muestra las 5 categorías de guía parental de IMDb y escenas post-créditos en Stremio.</p>
+        <p class="desc">Mira antes de ver si una película o serie tiene violencia, desnudos o escenas post-créditos.</p>
         <a class="go" href="https://control-parental-imdb.control-parental.workers.dev/">Ir a Control Parental →</a>
       </article>
     </main>
