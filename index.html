@@ -2,12 +2,263 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>Multi Bridge</title>
-  <meta http-equiv="refresh" content="0; url=https://mb-addon-test.worker-vidhide.workers.dev">
-  <link rel="canonical" href="https://mb-addon-test.worker-vidhide.workers.dev">
-  <script>window.location.replace("https://mb-addon-test.worker-vidhide.workers.dev");</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Addons de 01xKeven</title>
+  <style>
+    :root {
+      --bg: #0b0e1a;
+      --card: rgba(20, 25, 45, 0.86);
+      --line: rgba(148, 163, 184, 0.18);
+      --ink: #f8fafc;
+      --mut: #94a3b8;
+      --mb: #7b5cff;
+      --cp: #3b82f6;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 36px 18px 56px;
+      background:
+        radial-gradient(900px 440px at 14% -8%, rgba(123, 92, 255, 0.24), transparent 60%),
+        radial-gradient(840px 440px at 88% 4%, rgba(59, 130, 246, 0.20), transparent 58%),
+        radial-gradient(760px 420px at 50% 108%, rgba(255, 94, 142, 0.12), transparent 56%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+
+    /* Header */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(26px, 5vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--mut);
+      font-size: 15px;
+    }
+
+    /* Boton Apoyar (mismo estilo animado de Multi Bridge) */
+    @property --kofi-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+    .kofi-pill {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 11px;
+      padding: 11px 24px 11px 16px; border-radius: 999px;
+      font-size: 15.5px; font-weight: 750; letter-spacing: .2px;
+      color: #fff; text-decoration: none; white-space: nowrap;
+      overflow: hidden; isolation: isolate;
+      background: rgba(18,22,42,.92);
+      border: 2px solid transparent;
+      background-image:
+        linear-gradient(155deg, rgba(28,33,62,.98), rgba(16,19,36,.98)),
+        conic-gradient(from var(--kofi-angle), #7b5cff, #ff5e8e, #ff9659, #4dd0ff, #7b5cff);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: 0 10px 28px rgba(0,0,0,.44), 0 0 24px rgba(123,92,255,.28), 0 0 14px rgba(255,94,142,.18);
+      animation: kofiBorder 4.5s linear infinite;
+      transition: transform .22s cubic-bezier(.22,1.28,.36,1), box-shadow .24s ease;
+    }
+    .kofi-pill::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background: linear-gradient(110deg, transparent 22%, rgba(255,255,255,.22) 48%, transparent 72%);
+      transform: translateX(-140%);
+      animation: kofiShimmer 4.2s ease-in-out infinite;
+    }
+    .kofi-pill:hover {
+      transform: translateY(-2px) scale(1.035);
+      box-shadow: 0 12px 30px rgba(0,0,0,.46), 0 0 26px rgba(255,94,142,.34), 0 0 18px rgba(123,92,255,.32);
+      animation-duration: 2.2s;
+    }
+    .kofi-pill:hover::after { animation-duration: 1.8s; }
+    .kofi-pill:active { transform: translateY(0) scale(.96); }
+    .kofi-label { position: relative; z-index: 2; }
+    .kofi-ico {
+      position: relative; z-index: 2; width: 26px; height: 26px; flex: 0 0 26px;
+      display: block; overflow: visible; transform-origin: 10.6px 15px;
+      animation: kofiCupBob 2.6s ease-in-out infinite;
+    }
+    .kofi-pill:hover .kofi-ico { animation: kofiCupJump .85s cubic-bezier(.22,1.25,.36,1) infinite; }
+    .kofi-heart { transform-origin: 10.6px 13.8px; animation: kofiBeat 1.9s ease-in-out infinite; }
+    .kofi-pill:hover .kofi-heart { animation-duration: .85s; }
+    .kofi-bubble { opacity: 0; transform-box: fill-box; transform-origin: center; animation: kofiBubble 2.2s ease-out infinite; }
+    .kofi-bubble.b2 { animation-delay: .72s; animation-duration: 2.5s; }
+    .kofi-bubble.b3 { animation-delay: 1.42s; animation-duration: 2.0s; }
+    .kofi-pill:hover .kofi-bubble { animation-duration: 1.15s; }
+    @keyframes kofiBorder { to { --kofi-angle: 360deg; } }
+    @keyframes kofiShimmer {
+      0%, 58% { transform: translateX(-140%); }
+      100% { transform: translateX(140%); }
+    }
+    @keyframes kofiBeat {
+      0%, 60%, 100% { transform: scale(1); }
+      15% { transform: scale(1.22); }
+      30% { transform: scale(.96); }
+      45% { transform: scale(1.14); }
+    }
+    @keyframes kofiCupBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-1.5px) rotate(-6deg); }
+      50% { transform: translateY(0) rotate(0deg); }
+      75% { transform: translateY(-1px) rotate(5deg); }
+    }
+    @keyframes kofiCupJump {
+      0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+      30% { transform: translateY(-3px) scale(1.12) rotate(-10deg); }
+      60% { transform: translateY(.5px) scale(.96) rotate(7deg); }
+    }
+    @keyframes kofiBubble {
+      0% { transform: translate(0, 2px) scale(.35); opacity: 0; }
+      22% { opacity: .95; }
+      65% { transform: translate(var(--bx, 0px), -5.5px) scale(1); opacity: .8; }
+      100% { transform: translate(var(--bx, 0px), -9px) scale(1.3); opacity: 0; }
+    }
+
+    /* Grid de addons */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 26px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.72);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(148, 163, 184, 0.34);
+    }
+    .card.mb:hover { box-shadow: 0 26px 60px -24px rgba(123, 92, 255, 0.42); }
+    .card.cp:hover { box-shadow: 0 26px 60px -24px rgba(59, 130, 246, 0.42); }
+
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      object-fit: cover;
+      flex: 0 0 60px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .desc {
+      margin: 0 0 22px;
+      color: var(--mut);
+      font-size: 14.5px;
+      line-height: 1.55;
+      flex: 1 1 auto;
+    }
+    .go {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      transition: transform .15s ease, filter .18s ease, box-shadow .18s ease;
+    }
+    .go:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .go:active { transform: translateY(1px); }
+    .mb .go {
+      background: linear-gradient(135deg, #7b5cff, #5b45e0);
+      box-shadow: 0 12px 24px -10px rgba(123, 92, 255, 0.65);
+    }
+    .cp .go {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 0.65);
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 26px 14px 44px; }
+      .grid { grid-template-columns: 1fr; }
+      .top { margin-bottom: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kofi-pill, .kofi-pill::after, .kofi-ico, .kofi-heart, .kofi-bubble { animation: none !important; }
+      .kofi-bubble { opacity: .55; }
+    }
+  </style>
 </head>
 <body>
-  <p>Redirigiendo a <a href="https://mb-addon-test.worker-vidhide.workers.dev">Multi Bridge</a>...</p>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <h1>Addons para Stremio</h1>
+        <p>Elige el addon que quieras instalar.</p>
+      </div>
+
+      <a class="kofi-pill" href="https://ko-fi.com/01xkeven" target="_blank" rel="noopener noreferrer" aria-label="Apoyar">
+        <svg class="kofi-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle class="kofi-bubble b1" cx="7.4" cy="6.6" r="1.45" fill="#9be7ff" style="--bx:-1.6px"/>
+          <circle class="kofi-bubble b2" cx="10.8" cy="6.2" r="1.7" fill="#ffb3c8" style="--bx:.6px"/>
+          <circle class="kofi-bubble b3" cx="13.8" cy="6.8" r="1.25" fill="#ffd28a" style="--bx:2px"/>
+          <path d="M4.2 8.2h11.6a1 1 0 0 1 1 1v5.1a5.4 5.4 0 0 1-5.4 5.4H9.6a5.4 5.4 0 0 1-5.4-5.4V9.2a1 1 0 0 1 1-1Z" fill="rgba(255,255,255,.95)"/>
+          <path d="M16.8 9.6h1.5a2.7 2.7 0 1 1 0 5.4h-1.6" stroke="rgba(255,255,255,.95)" stroke-width="2" stroke-linecap="round"/>
+          <path class="kofi-heart" d="M10.6 16.1s-2.6-1.6-2.6-3.3a1.5 1.5 0 0 1 2.6-1 1.5 1.5 0 0 1 2.6 1c0 1.7-2.6 3.3-2.6 3.3Z" fill="#ff5e7d"/>
+        </svg>
+        <span class="kofi-label">Apoyar</span>
+      </a>
+    </header>
+
+    <main class="grid">
+      <article class="card mb">
+        <div class="head">
+          <img class="logo" src="https://mb-addon-test.worker-vidhide.workers.dev/icon.png" alt="Multi Bridge">
+          <h2>Multi Bridge</h2>
+        </div>
+        <p class="desc">Películas y series en español con enlaces directos y sin configurar nada.</p>
+        <a class="go" href="https://mb-addon-test.worker-vidhide.workers.dev/">Ir a Multi Bridge →</a>
+      </article>
+
+      <article class="card cp">
+        <div class="head">
+          <img class="logo" src="https://control-parental-imdb.control-parental.workers.dev/icon.png" alt="Control Parental IMDb">
+          <h2>Control Parental IMDb</h2>
+        </div>
+        <p class="desc">Muestra las 5 categorías de guía parental de IMDb y escenas post-créditos en Stremio.</p>
+        <a class="go" href="https://control-parental-imdb.control-parental.workers.dev/">Ir a Control Parental →</a>
+      </article>
+    </main>
+  </div>
 </body>
 </html>
