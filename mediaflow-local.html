@@ -5,136 +5,328 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MediaFlow Local (Android) — Cómo instalar</title>
   <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-2: #0ea5e9;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-text: #92400e;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05);
+      --shadow-md: 0 14px 36px -12px rgba(15, 23, 42, .10), 0 4px 12px -4px rgba(15, 23, 42, .05);
+      --radius: 20px;
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      padding: 24px 16px 48px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #f5f7fa;
-      color: #1f2937;
-      line-height: 1.55;
+      padding: 36px 16px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.58;
+      background:
+        radial-gradient(900px 420px at 10% -5%, rgba(79, 70, 229, .08), transparent 60%),
+        radial-gradient(760px 380px at 92% 0%, rgba(14, 165, 233, .08), transparent 58%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
     }
+
     .wrap {
-      max-width: 680px;
+      max-width: 780px;
       margin: 0 auto;
     }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 18px;
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
     }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #4338ca;
+      border: 1px solid #e0e7ff;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .2px;
+      margin-bottom: 14px;
+    }
+
     h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-      color: #111827;
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 34px);
+      line-height: 1.16;
+      letter-spacing: -.025em;
+      color: var(--text);
     }
-    h2 {
-      margin: 0 0 12px;
-      font-size: 18px;
-      color: #111827;
+
+    .lead {
+      margin: 0 0 24px;
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 56ch;
     }
-    p {
-      margin: 0 0 12px;
-      color: #374151;
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 0 0 26px;
     }
-    p:last-child { margin-bottom: 0; }
-    ul {
-      margin: 12px 0 18px;
-      padding-left: 20px;
-      color: #374151;
+
+    .feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 14.8px;
+      color: #334155;
     }
-    li { margin-bottom: 8px; }
+
+    .feature-dot {
+      flex: 0 0 auto;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #eef2ff, #e0f2fe);
+      border: 1px solid #c7d2fe;
+      color: #4338ca;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
     .btn {
-      display: inline-block;
-      background: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #ffffff;
       text-decoration: none;
-      font-weight: 600;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-size: 15px;
-    }
-    .btn:hover { background: #1d4ed8; }
-    .step-text {
-      margin: 0 0 14px;
       font-size: 15.5px;
-      color: #1f2937;
+      font-weight: 700;
+      box-shadow: 0 10px 24px -8px rgba(79, 70, 229, .5);
+      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
     }
-    .img-box {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      box-shadow: 0 14px 28px -8px rgba(79, 70, 229, .58);
+    }
+
+    .btn:active { transform: scale(.98); }
+
+    .cta-note {
+      font-size: 13px;
+      color: var(--subtle);
+    }
+
+    .section-title {
+      margin: 28px 0 14px;
+      font-size: 20px;
+      letter-spacing: -.015em;
+      color: var(--text);
+      padding-left: 4px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-num {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
       border-radius: 10px;
-      padding: 10px;
-      text-align: center;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px -6px rgba(79, 70, 229, .55);
+      margin-top: 2px;
     }
-    .img-box img {
-      max-width: 100%;
-      width: 320px;
-      height: auto;
-      border-radius: 8px;
-      display: block;
-      margin: 0 auto;
-    }
-    .img-box.wide img {
-      width: 420px;
-    }
-    .aviso {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      border-radius: 10px;
-      padding: 14px 16px;
+
+    .step-text {
+      margin: 0;
       font-size: 15px;
-      font-weight: 500;
+      color: #1e293b;
     }
+
+    .img-frame {
+      margin-top: auto;
+      background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .img-frame img {
+      max-width: 100%;
+      max-height: 460px;
+      width: auto;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px -12px rgba(15, 23, 42, .22);
+    }
+
+    .aviso {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-size: 14.8px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
     .footer {
       text-align: center;
-      margin-top: 20px;
+      margin-top: 24px;
       font-size: 13px;
-      color: #6b7280;
+      color: var(--subtle);
     }
-    .footer a { color: #2563eb; text-decoration: none; }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
     .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 520px) {
+      body { padding: 20px 12px 44px; }
+      .hero { padding: 24px 18px; border-radius: 20px; }
+      .btn { width: 100%; }
+      .cta-note { width: 100%; text-align: center; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="card">
+    <header class="hero">
+      <div class="pill">Android · Gratis · Sin PC</div>
       <h1>🚀 MediaFlow Local (Android)</h1>
-      <p>Convierte tu celular en tu propio MediaFlow con 1 solo botón, gratis y sin PC.</p>
-      <ul>
-        <li>Hace que los enlaces <strong>Externo</strong> se reproduzcan directo en Stremio (todavía pueden salir algunos como Externo).</li>
-        <li>Te da un enlace fijo que nunca cambia (solo configuras Multi Bridge una vez).</li>
-        <li>Una vez activado en tu celular, lo puedes usar en todos tus dispositivos que tengan la misma URL puesta en el addon.</li>
-      </ul>
-      <a class="btn" href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer">
-        📲 Descargar APK
-      </a>
-    </div>
+      <p class="lead">Convierte tu celular en tu propio MediaFlow con 1 solo botón, gratis y sin PC.</p>
 
-    <div class="card">
-      <h2>⭐ Pasos</h2>
-
-      <p class="step-text"><strong>1.</strong> Abre la app, pulsa <strong>Activar MediaFlow</strong> y permite quitar el ahorro de batería.</p>
-      <div class="img-box" style="margin-bottom: 22px;">
-        <img src="img/mediaflow-app.jpg" alt="MediaFlow Local activo en Android con la URL fija y contraseña">
+      <div class="features">
+        <div class="feature">
+          <span class="feature-dot">✓</span>
+          <span>Hace que los enlaces <strong>Externo</strong> se reproduzcan directo en Stremio (todavía pueden salir algunos como Externo).</span>
+        </div>
+        <div class="feature">
+          <span class="feature-dot">✓</span>
+          <span>Te da un enlace fijo que nunca cambia (solo configuras Multi Bridge una vez).</span>
+        </div>
+        <div class="feature">
+          <span class="feature-dot">✓</span>
+          <span>Una vez activado en tu celular, lo puedes usar en todos tus dispositivos que tengan la misma URL puesta en el addon.</span>
+        </div>
       </div>
 
-      <p class="step-text"><strong>2.</strong> Copia la URL fija y la contraseña en Multi Bridge y listo.</p>
-      <div class="img-box wide">
-        <img src="img/mediaflow-multibridge.jpg" alt="Configuración de MediaFlow en Multi Bridge">
+      <div class="cta-row">
+        <a class="btn" href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer">
+          📲 Descargar APK
+        </a>
+        <span class="cta-note">Descarga la última versión desde GitHub</span>
       </div>
-    </div>
+    </header>
+
+    <h2 class="section-title">⭐ Pasos</h2>
+
+    <section class="steps">
+      <article class="step-card">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <p class="step-text">Abre la app, pulsa <strong>Activar MediaFlow</strong> y permite quitar el ahorro de batería.</p>
+        </div>
+        <div class="img-frame">
+          <img src="img/mediaflow-app.jpg" alt="MediaFlow Local activo en Android con la URL fija y contraseña">
+        </div>
+      </article>
+
+      <article class="step-card">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <p class="step-text">Copia la URL fija y la contraseña en <strong>Multi Bridge</strong> y listo.</p>
+        </div>
+        <div class="img-frame">
+          <img src="img/mediaflow-multibridge.jpg" alt="Configuración de MediaFlow en Multi Bridge">
+        </div>
+      </article>
+    </section>
 
     <div class="aviso">
-      ⚠️ Mantén el celular conectado a internet mientras la uses.
+      <span>⚠️</span>
+      <span>Mantén el celular conectado a internet mientras la uses.</span>
     </div>
 
-    <div class="footer">
+    <footer class="footer">
       <a href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer">Ver última versión en GitHub</a>
-    </div>
+    </footer>
   </div>
 </body>
 </html>
