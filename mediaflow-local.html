@@ -319,22 +319,6 @@
 
     .support-card strong { color: var(--text); }
 
-    .btn-sponsor svg {
-      width: 17px;
-      height: 17px;
-      flex: 0 0 17px;
-      display: block;
-    }
-
-    .btn-ready {
-      background: linear-gradient(135deg, #059669, #10b981);
-      box-shadow: 0 12px 28px -10px rgba(16, 185, 129, 0.62);
-    }
-
-    .btn-ready:hover {
-      box-shadow: 0 16px 32px -10px rgba(16, 185, 129, 0.72);
-    }
-
     .btn-sec {
       background: rgba(30, 41, 69, 0.85);
       color: var(--text);
@@ -353,91 +337,16 @@
       box-shadow: none;
     }
 
-    button.btn {
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    button.btn:disabled {
-      opacity: .78;
-      cursor: wait;
-      transform: none;
-      filter: none;
+    .btn-sponsor svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+      display: block;
     }
 
     .cta-note {
       font-size: 13px;
       color: var(--subtle);
-    }
-
-    .gate-box {
-      display: none;
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid var(--line);
-    }
-
-    .gate-box.show { display: block; }
-
-    .gate-box.blocked {
-      background: var(--amber-bg);
-      border-color: var(--amber-line);
-      color: var(--amber-text);
-    }
-
-    .gate-box.paused {
-      background: var(--amber-bg);
-      border-color: var(--amber-line);
-      color: var(--amber-text);
-    }
-
-    .gate-box.paused .gate-msg { color: var(--amber-text); }
-
-    .gate-box.paused .gate-bar > span {
-      background: linear-gradient(90deg, #f59e0b, #ea580c);
-      box-shadow: none;
-    }
-
-    .gate-box.paused .gate-sub { color: #fcd34d; }
-
-    .gate-msg {
-      margin: 0 0 10px;
-      font-size: 14px;
-      font-weight: 650;
-      color: #f1f5f9;
-    }
-
-    .gate-box.blocked .gate-msg { color: var(--amber-text); }
-
-    .gate-sub {
-      margin: 8px 0 0;
-      font-size: 12.8px;
-      color: var(--muted);
-    }
-
-    .gate-box.blocked .gate-sub {
-      color: #fcd34d;
-      margin: 0 0 12px;
-    }
-
-    .gate-bar {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.16);
-      overflow: hidden;
-    }
-
-    .gate-bar > span {
-      display: block;
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #14b8a6, #3b82f6, #7b5cff);
-      box-shadow: 0 0 14px rgba(45, 212, 191, 0.55);
-      transition: width .95s linear;
     }
 
     /* Section title */
@@ -674,29 +583,10 @@
 
         <div class="dl-panel">
           <div class="cta-row" id="descarga">
-            <button type="button" class="btn" id="btn-gate" onclick="iniciarDescarga()">
+            <a class="btn" href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer">
               📲 Descargar APK
-            </button>
-            <a class="btn btn-sponsor" id="btn-sponsor" href="https://uplcm.com/4/12601001" target="_blank" rel="noopener noreferrer" onclick="iniciarEsperaConSponsor()" style="display:none;">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
-              <span id="btn-sponsor-label">Ver anuncio para desbloquear</span>
             </a>
-            <a class="btn btn-ready" id="btn-real" href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer" style="display:none;">
-              ✅ Descargar APK ahora
-            </a>
-            <span class="cta-note" id="cta-note">Última versión firmada desde GitHub</span>
-          </div>
-
-          <div class="gate-box" id="gate-progress" aria-live="polite">
-            <p class="gate-msg" id="gate-msg">Mantén abierta la pestaña del anuncio 10 s…</p>
-            <div class="gate-bar"><span id="gate-fill"></span></div>
-            <p class="gate-sub" id="gate-sub">Si vuelves o cierras la pestaña antes de tiempo, el conteo se pausa automáticamente.</p>
-          </div>
-
-          <div class="gate-box blocked" id="gate-blocked" aria-live="polite">
-            <p class="gate-msg">⚠️ Detectamos un bloqueador de anuncios o DNS privado (uBlock, AdGuard, NextDNS, Brave).</p>
-            <p class="gate-sub">Desactívalo un momento en esta página para apoyar el proyecto gratis y desbloquear la descarga.</p>
-            <button type="button" class="btn btn-sec" onclick="reintentarAnuncio()">🔄 Ya lo desactivé, reintentar</button>
+            <span class="cta-note">Descarga la última versión desde GitHub</span>
           </div>
         </div>
       </header>
@@ -737,13 +627,13 @@
       <p><strong>¿Te sirve MediaFlow Local?</strong> Puedes apoyar el proyecto gratis abriendo un anuncio patrocinado o ir directo a la descarga.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
         <a class="btn btn-sponsor" href="https://uplcm.com/4/12601001" target="_blank" rel="noopener noreferrer" style="font-size:14px;padding:10px 18px;"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><span>Apoyar con anuncio</span></a>
-        <a class="btn btn-sec" href="#descarga" onclick="irADescarga(event)">📲 Ir a descarga</a>
+        <a class="btn btn-sec" href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer">📲 Ir a descarga</a>
       </div>
     </div>
 
     <footer class="footer">
       <span>MediaFlow Local para Android</span>
-      <a href="#descarga" onclick="irADescarga(event)">Ver última versión en GitHub →</a>
+      <a href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer">Ver última versión en GitHub →</a>
     </footer>
   </div>
 
@@ -754,339 +644,7 @@
 
   <script>
     (function () {
-      var GATE_SECONDS = 10;
-      var REQUIRED_MS = GATE_SECONDS * 1000;
-      var timerId = null;
-      var openCheckId = null;
-      var unlocked = false;
-      var sponsorArmed = false;
-      var sawAway = false;
-      var awaySince = null;
-      var elapsedAwayMs = 0;
-
       function el(id) { return document.getElementById(id); }
-
-      function isUserAway() {
-        return !!(document.hidden || (typeof document.hasFocus === 'function' && !document.hasFocus()));
-      }
-
-      function checkBaitElement() {
-        try {
-          var bait = document.createElement('div');
-          bait.className = 'adsbox ad-banner ad-unit pub_300x250 pub_300x250m pub_728x90 text-ad textAd text_ad adsbygoogle banner-ad';
-          bait.setAttribute('aria-hidden', 'true');
-          bait.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:10px;height:10px;display:block;visibility:visible;pointer-events:none;';
-          bait.innerHTML = '&nbsp;';
-          document.body.appendChild(bait);
-          var cs = window.getComputedStyle ? window.getComputedStyle(bait) : null;
-          var rect = bait.getBoundingClientRect ? bait.getBoundingClientRect() : { width: 10, height: 10 };
-          var blocked = (
-            bait.offsetHeight === 0 ||
-            bait.offsetWidth === 0 ||
-            rect.height === 0 ||
-            rect.width === 0 ||
-            (cs && (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0'))
-          );
-          bait.parentNode.removeChild(bait);
-          return blocked;
-        } catch (e) {
-          return false;
-        }
-      }
-
-      function checkAdStatusScript(cb) {
-        try {
-          window.google_ad_status = undefined;
-          var done = false;
-          var finish = function (blocked) {
-            if (done) return;
-            done = true;
-            cb(blocked);
-          };
-          var s = document.createElement('script');
-          s.async = true;
-          s.src = 'https://static.doubleclick.net/instream/ad_status.js?t=' + Date.now();
-          s.onload = function () {
-            var ok = window.google_ad_status === 1;
-            if (s.parentNode) s.parentNode.removeChild(s);
-            finish(!ok);
-          };
-          s.onerror = function () {
-            if (s.parentNode) s.parentNode.removeChild(s);
-            finish(true);
-          };
-          (document.head || document.documentElement).appendChild(s);
-          setTimeout(function () { finish(window.google_ad_status !== 1); }, 4500);
-        } catch (e) {
-          cb(true);
-        }
-      }
-
-      function probeUrls(checks, cb) {
-        var settled = 0;
-        var finished = false;
-        var done = function (blocked) {
-          if (finished) return;
-          finished = true;
-          clearTimeout(timer);
-          cb(blocked);
-        };
-        var timer = setTimeout(function () { done(true); }, 5000);
-        checks.forEach(function (c) {
-          fetch(c.url, { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' })
-            .then(function (res) {
-              if (!res || !res.ok) return '';
-              return res.text();
-            })
-            .then(function (txt) {
-              if (!c.ok(txt || '')) {
-                done(true);
-                return;
-              }
-              settled++;
-              if (settled >= checks.length) done(false);
-            })
-            .catch(function () {
-              done(true);
-            });
-        });
-      }
-
-      function verificarBloqueador(cb) {
-        var st = window.__mtState || { loaded: 0, failed: 0, total: 3 };
-        // 1) Filtros cosméticos (uBlock Origin completo, AdGuard, Brave, etc.)
-        if (checkBaitElement()) { cb(true); return; }
-        // 2) Scripts Monetag bloqueados por red o DNS
-        if (st.failed >= 1) { cb(true); return; }
-        // 3) Ejecución real de ad_status.js (atrapa uBlock Origin Lite en modo Básico/Óptimo/Completo y redirects noop.js)
-        checkAdStatusScript(function (adStatusBlocked) {
-          if (adStatusBlocked) { cb(true); return; }
-          // 4) Verificación CORS de cuerpo real en las 3 zonas Monetag + ad_status.js (evita stubs vacíos)
-          probeUrls([
-            { url: 'https://nap5k.com/tag.min.js', ok: function (t) { return t.length > 1000; } },
-            { url: 'https://n6wxm.com/vignette.min.js', ok: function (t) { return t.length > 1000; } },
-            { url: 'https://al5sm.com/tag.min.js', ok: function (t) { return t.length > 1000; } },
-            { url: 'https://static.doubleclick.net/instream/ad_status.js', ok: function (t) { return t.indexOf('google_ad_status') !== -1; } }
-          ], function (netBlocked) {
-            var cur = window.__mtState || st;
-            cb(netBlocked || cur.failed >= 1);
-          });
-        });
-      }
-
-      function mostrarBloqueo() {
-        el('gate-progress').classList.remove('show');
-        el('gate-blocked').classList.add('show');
-        var btn = el('btn-gate');
-        btn.disabled = false;
-        btn.textContent = '📲 Descargar APK';
-      }
-
-      function mostrarPasoSponsor() {
-        var btn = el('btn-gate');
-        var sp = el('btn-sponsor');
-        var spLbl = el('btn-sponsor-label');
-        var note = el('cta-note');
-        el('gate-blocked').classList.remove('show');
-        el('gate-progress').classList.remove('show', 'paused');
-        btn.style.display = 'none';
-        if (spLbl) spLbl.textContent = 'Ver anuncio para desbloquear';
-        sp.style.display = 'inline-flex';
-        note.textContent = 'Paso 1 de 2: déjalo abierto ' + GATE_SECONDS + ' s en la pestaña nueva';
-      }
-
-      function totalAwayMs() {
-        return elapsedAwayMs + (awaySince !== null ? Math.max(0, Date.now() - awaySince) : 0);
-      }
-
-      function actualizarUIProgreso(totalMs, paused, notOpened) {
-        var box = el('gate-progress');
-        var msg = el('gate-msg');
-        var sub = el('gate-sub');
-        var fill = el('gate-fill');
-        var sp = el('btn-sponsor');
-        var spLbl = el('btn-sponsor-label');
-        var note = el('cta-note');
-
-        var doneSec = Math.min(GATE_SECONDS, Math.floor(totalMs / 1000));
-        var leftSec = Math.max(1, Math.ceil((REQUIRED_MS - totalMs) / 1000));
-        var pct = Math.min(100, Math.round((totalMs / REQUIRED_MS) * 100));
-
-        box.classList.add('show');
-        fill.style.width = pct + '%';
-
-        if (notOpened) {
-          box.classList.add('paused');
-          msg.textContent = 'No se detectó la pestaña del anuncio abierta.';
-          sub.textContent = 'Pulsa el botón para abrir el anuncio y déjalo abierto ' + leftSec + ' s.';
-          if (spLbl) spLbl.textContent = 'Abrir anuncio (faltan ' + leftSec + ' s)';
-          sp.style.display = 'inline-flex';
-          note.textContent = 'Conteo detenido hasta abrir el anuncio';
-          return;
-        }
-
-        if (paused) {
-          box.classList.add('paused');
-          msg.textContent = 'Conteo pausado: ' + doneSec + ' s / ' + GATE_SECONDS + ' s.';
-          sub.textContent = 'Volviste o cerraste el anuncio antes de tiempo. Vuelve a abrirlo y quédate ' + leftSec + ' s más.';
-          if (spLbl) spLbl.textContent = 'Continuar anuncio (faltan ' + leftSec + ' s)';
-          sp.style.display = 'inline-flex';
-          note.textContent = 'Faltan ' + leftSec + ' s en la pestaña del anuncio';
-        } else {
-          box.classList.remove('paused');
-          msg.textContent = 'Contando en el anuncio… ' + doneSec + ' s / ' + GATE_SECONDS + ' s';
-          sub.textContent = 'Si vuelves o cierras la pestaña antes de tiempo, el conteo se pausa automáticamente.';
-          sp.style.display = 'none';
-          note.textContent = 'Quédate en la pestaña del anuncio (' + leftSec + ' s restantes)';
-        }
-      }
-
-      function desbloquearDescarga() {
-        if (unlocked) return;
-        if (checkBaitElement()) {
-          sponsorArmed = false;
-          awaySince = null;
-          if (timerId) { clearInterval(timerId); timerId = null; }
-          if (openCheckId) { clearTimeout(openCheckId); openCheckId = null; }
-          mostrarBloqueo();
-          return;
-        }
-        unlocked = true;
-        sponsorArmed = false;
-        awaySince = null;
-        if (timerId) { clearInterval(timerId); timerId = null; }
-        if (openCheckId) { clearTimeout(openCheckId); openCheckId = null; }
-        var box = el('gate-progress');
-        box.classList.remove('show', 'paused');
-        el('btn-sponsor').style.display = 'none';
-        el('btn-real').style.display = 'inline-flex';
-        el('cta-note').textContent = '¡Listo! Pulsa el botón verde para abrir GitHub';
-      }
-
-      function marcarAusente() {
-        if (unlocked || !sponsorArmed) return;
-        sawAway = true;
-        if (openCheckId) { clearTimeout(openCheckId); openCheckId = null; }
-        if (awaySince === null) {
-          awaySince = Date.now();
-        }
-        actualizarUIProgreso(totalAwayMs(), false, false);
-      }
-
-      function marcarPresente() {
-        if (unlocked || !sponsorArmed) return;
-        if (awaySince !== null) {
-          elapsedAwayMs += Math.max(0, Date.now() - awaySince);
-          awaySince = null;
-        }
-        if (elapsedAwayMs >= REQUIRED_MS) {
-          desbloquearDescarga();
-          return;
-        }
-        if (sawAway) {
-          actualizarUIProgreso(elapsedAwayMs, true, false);
-        }
-      }
-
-      function sincronizarPresencia() {
-        if (unlocked || !sponsorArmed) return;
-        if (isUserAway()) {
-          marcarAusente();
-        } else {
-          marcarPresente();
-        }
-        if (!unlocked && totalAwayMs() >= REQUIRED_MS) {
-          desbloquearDescarga();
-        }
-      }
-
-      function asegurarLoopPresencia() {
-        if (timerId) return;
-        timerId = setInterval(function () {
-          if (unlocked || !sponsorArmed) {
-            clearInterval(timerId);
-            timerId = null;
-            return;
-          }
-          sincronizarPresencia();
-        }, 250);
-      }
-
-      document.addEventListener('visibilitychange', sincronizarPresencia);
-      window.addEventListener('blur', function () {
-        if (unlocked || !sponsorArmed) return;
-        marcarAusente();
-      });
-      window.addEventListener('focus', function () {
-        if (unlocked || !sponsorArmed) return;
-        setTimeout(sincronizarPresencia, 40);
-      });
-      window.addEventListener('pageshow', sincronizarPresencia);
-
-      window.iniciarEsperaConSponsor = function () {
-        if (unlocked) return;
-        sponsorArmed = true;
-        sawAway = false;
-        awaySince = null;
-        el('gate-blocked').classList.remove('show');
-        asegurarLoopPresencia();
-        // Defer hiding the clicked <a> slightly so browsers always follow href="_blank" reliably.
-        setTimeout(function () {
-          if (!unlocked && sponsorArmed && !sawAway && !isUserAway()) {
-            actualizarUIProgreso(elapsedAwayMs, false, false);
-          }
-        }, 120);
-        if (openCheckId) clearTimeout(openCheckId);
-        // If browser blocked the new tab or user didn't leave this page, pause and prompt clearly.
-        openCheckId = setTimeout(function () {
-          openCheckId = null;
-          if (!unlocked && sponsorArmed && !sawAway && !isUserAway()) {
-            actualizarUIProgreso(elapsedAwayMs, true, true);
-          }
-        }, 1600);
-      };
-
-      window.iniciarDescarga = function () {
-        if (unlocked || sponsorArmed) return;
-        var btn = el('btn-gate');
-        btn.disabled = true;
-        btn.textContent = '⏳ Verificando…';
-        verificarBloqueador(function (bloqueado) {
-          if (bloqueado) {
-            mostrarBloqueo();
-          } else {
-            mostrarPasoSponsor();
-          }
-        });
-      };
-
-      window.reintentarAnuncio = function () {
-        el('gate-blocked').classList.remove('show');
-        if (typeof window.__loadMonetag === 'function') window.__loadMonetag();
-        var btn = el('btn-gate');
-        btn.disabled = true;
-        btn.textContent = '⏳ Comprobando…';
-        setTimeout(function () {
-          verificarBloqueador(function (bloqueado) {
-            if (bloqueado) {
-              mostrarBloqueo();
-            } else {
-              mostrarPasoSponsor();
-            }
-          });
-        }, 900);
-      };
-
-      window.irADescarga = function (ev) {
-        if (ev) ev.preventDefault();
-        var target = el('descarga');
-        if (target && target.scrollIntoView) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-        if (!unlocked && !timerId) {
-          setTimeout(function () { window.iniciarDescarga(); }, 250);
-        }
-      };
 
       window.abrirImagen = function (src, alt) {
         var box = el('lightbox');
