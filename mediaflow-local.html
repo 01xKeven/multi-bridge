@@ -36,115 +36,221 @@
   </script>
   <style>
     :root {
-      --bg: #f6f8fc;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --text: #0f172a;
-      --muted: #475569;
-      --subtle: #64748b;
-      --border: #e2e8f0;
-      --primary: #4f46e5;
-      --primary-2: #0ea5e9;
-      --amber-bg: #fffbeb;
-      --amber-border: #fcd34d;
-      --amber-text: #92400e;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05);
-      --shadow-md: 0 14px 36px -12px rgba(15, 23, 42, .10), 0 4px 12px -4px rgba(15, 23, 42, .05);
-      --radius: 20px;
+      color-scheme: dark;
+      --bg: #070a13;
+      --surface: rgba(14, 21, 38, 0.88);
+      --surface-2: rgba(19, 28, 50, 0.82);
+      --line: rgba(148, 163, 184, 0.16);
+      --line-teal: rgba(45, 212, 191, 0.34);
+      --text: #f1f5f9;
+      --muted: #a3b1c6;
+      --subtle: #7c8ba3;
+      --teal: #2dd4bf;
+      --blue: #3b82f6;
+      --violet: #7b5cff;
+      --green: #10b981;
+      --amber-bg: rgba(245, 158, 11, 0.11);
+      --amber-line: rgba(251, 191, 36, 0.36);
+      --amber-text: #fde68a;
+      --radius: 22px;
     }
 
     * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
 
     body {
-      margin: 0;
-      padding: 36px 16px 56px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      padding: 28px 16px 56px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text);
-      line-height: 1.58;
+      line-height: 1.56;
       background:
-        radial-gradient(900px 420px at 10% -5%, rgba(79, 70, 229, .08), transparent 60%),
-        radial-gradient(760px 380px at 92% 0%, rgba(14, 165, 233, .08), transparent 58%),
+        radial-gradient(920px 460px at 10% -8%, rgba(20, 184, 166, 0.18), transparent 60%),
+        radial-gradient(840px 440px at 92% 0%, rgba(59, 130, 246, 0.18), transparent 58%),
+        radial-gradient(760px 420px at 50% 108%, rgba(123, 92, 255, 0.14), transparent 56%),
         var(--bg);
       -webkit-font-smoothing: antialiased;
     }
 
     .wrap {
-      max-width: 780px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 32px 28px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 22px;
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color .18s ease, border-color .18s ease, background .18s ease, transform .15s ease;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.34);
+      background: rgba(30, 41, 69, 0.78);
+      transform: translateX(-2px);
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
+      gap: 8px;
+      padding: 6px 13px;
       border-radius: 999px;
-      background: #eef2ff;
-      color: #4338ca;
-      border: 1px solid #e0e7ff;
+      background: rgba(20, 184, 166, 0.12);
+      color: #99f6e4;
+      border: 1px solid var(--line-teal);
       font-size: 12px;
-      font-weight: 650;
-      letter-spacing: .2px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 10px rgba(45, 212, 191, 0.9);
+      animation: dotPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.32); opacity: .62; }
+    }
+
+    /* Hero card with subtle gradient border */
+    .hero-shell {
+      border-radius: 26px;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.56), rgba(59, 130, 246, 0.34) 48%, rgba(123, 92, 255, 0.52));
+      box-shadow: 0 28px 68px -28px rgba(0, 0, 0, 0.8), 0 0 42px rgba(20, 184, 166, 0.12);
+      margin-bottom: 26px;
+    }
+
+    .hero {
+      background:
+        radial-gradient(600px 240px at 8% 0%, rgba(20, 184, 166, 0.14), transparent 68%),
+        radial-gradient(500px 220px at 94% 100%, rgba(59, 130, 246, 0.14), transparent 68%),
+        linear-gradient(165deg, rgba(16, 24, 43, 0.96), rgba(9, 14, 27, 0.98));
+      border-radius: 24.5px;
+      padding: 34px 30px 30px;
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
       margin-bottom: 14px;
     }
 
+    .hero-icon {
+      width: 54px;
+      height: 54px;
+      flex: 0 0 54px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      background: linear-gradient(140deg, rgba(20, 184, 166, 0.24), rgba(59, 130, 246, 0.24), rgba(123, 92, 255, 0.24));
+      border: 1px solid rgba(45, 212, 191, 0.34);
+      box-shadow: 0 12px 26px -10px rgba(20, 184, 166, 0.45);
+    }
+
     h1 {
-      margin: 0 0 10px;
-      font-size: clamp(26px, 4vw, 34px);
-      line-height: 1.16;
-      letter-spacing: -.025em;
-      color: var(--text);
+      margin: 0;
+      font-size: clamp(26px, 4.4vw, 36px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: #5eead4;
+      font-weight: 600;
     }
 
     .lead {
       margin: 0 0 24px;
-      font-size: 16.5px;
+      font-size: 16px;
       color: var(--muted);
-      max-width: 56ch;
+      max-width: 60ch;
     }
 
+    /* Feature cards */
     .features {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
       margin: 0 0 26px;
     }
 
     .feature {
       display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 13px 15px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      font-size: 14.8px;
-      color: #334155;
+      flex-direction: column;
+      gap: 8px;
+      padding: 15px 16px;
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      font-size: 13.8px;
+      color: #cbd5e1;
+      transition: border-color .18s ease, transform .18s ease;
     }
 
-    .feature-dot {
-      flex: 0 0 auto;
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #eef2ff, #e0f2fe);
-      border: 1px solid #c7d2fe;
-      color: #4338ca;
+    .feature:hover {
+      border-color: rgba(45, 212, 191, 0.32);
+      transform: translateY(-2px);
+    }
+
+    .feature-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.18), rgba(59, 130, 246, 0.18));
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      color: #5eead4;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 1px;
+      font-size: 15px;
+    }
+
+    .feature strong { color: #f8fafc; }
+
+    /* Download block */
+    .dl-panel {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(7, 11, 22, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.16);
     }
 
     .cta-row {
@@ -155,43 +261,49 @@
     }
 
     .btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 13px 24px;
+      gap: 9px;
+      padding: 13px 26px;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      background: linear-gradient(125deg, #0d9488 0%, #2563eb 52%, #6d4aff 100%);
+      background-size: 180% 100%;
       color: #ffffff;
       text-decoration: none;
       font-size: 15.5px;
       font-weight: 700;
-      box-shadow: 0 10px 24px -8px rgba(79, 70, 229, .5);
-      transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+      letter-spacing: .1px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 28px -10px rgba(37, 99, 235, 0.62), 0 0 22px rgba(20, 184, 166, 0.22);
+      transition: transform .16s ease, filter .16s ease, box-shadow .18s ease, background-position .3s ease;
     }
 
     .btn:hover {
       transform: translateY(-2px);
-      filter: brightness(1.05);
-      box-shadow: 0 14px 28px -8px rgba(79, 70, 229, .58);
+      background-position: 100% 0;
+      filter: brightness(1.06);
+      box-shadow: 0 16px 32px -10px rgba(59, 130, 246, 0.7), 0 0 26px rgba(45, 212, 191, 0.3);
     }
 
     .btn:active { transform: scale(.98); }
 
     .btn-ready {
       background: linear-gradient(135deg, #059669, #10b981);
-      box-shadow: 0 10px 24px -8px rgba(5, 150, 105, .48);
+      box-shadow: 0 12px 28px -10px rgba(16, 185, 129, 0.62);
     }
 
     .btn-ready:hover {
-      box-shadow: 0 14px 28px -8px rgba(5, 150, 105, .56);
+      box-shadow: 0 16px 32px -10px rgba(16, 185, 129, 0.72);
     }
 
     .btn-sec {
-      background: #ffffff;
+      background: rgba(30, 41, 69, 0.85);
       color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: none;
       font-size: 14px;
       padding: 10px 18px;
       cursor: pointer;
@@ -199,23 +311,27 @@
     }
 
     .btn-sec:hover {
-      background: var(--surface-soft);
+      background: rgba(45, 60, 96, 0.92);
       transform: translateY(-1px);
       filter: none;
-      box-shadow: var(--shadow-sm);
+      box-shadow: none;
     }
 
     button.btn {
-      border: 0;
       cursor: pointer;
       font-family: inherit;
     }
 
     button.btn:disabled {
-      opacity: .8;
+      opacity: .78;
       cursor: wait;
       transform: none;
       filter: none;
+    }
+
+    .cta-note {
+      font-size: 13px;
+      color: var(--subtle);
     }
 
     .gate-box {
@@ -223,23 +339,23 @@
       margin-top: 14px;
       padding: 14px 16px;
       border-radius: 14px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid var(--line);
     }
 
     .gate-box.show { display: block; }
 
     .gate-box.blocked {
       background: var(--amber-bg);
-      border-color: var(--amber-border);
+      border-color: var(--amber-line);
       color: var(--amber-text);
     }
 
     .gate-msg {
       margin: 0 0 10px;
       font-size: 14px;
-      font-weight: 600;
-      color: #1e293b;
+      font-weight: 650;
+      color: #f1f5f9;
     }
 
     .gate-box.blocked .gate-msg { color: var(--amber-text); }
@@ -247,14 +363,19 @@
     .gate-sub {
       margin: 8px 0 0;
       font-size: 12.8px;
-      color: var(--subtle);
+      color: var(--muted);
+    }
+
+    .gate-box.blocked .gate-sub {
+      color: #fcd34d;
+      margin: 0 0 12px;
     }
 
     .gate-bar {
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: #e2e8f0;
+      background: rgba(148, 163, 184, 0.16);
       overflow: hidden;
     }
 
@@ -263,39 +384,59 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      background: linear-gradient(90deg, #14b8a6, #3b82f6, #7b5cff);
+      box-shadow: 0 0 14px rgba(45, 212, 191, 0.55);
       transition: width .95s linear;
     }
 
-    .cta-note {
-      font-size: 13px;
-      color: var(--subtle);
+    /* Section title */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px 0 14px;
+      padding: 0 4px;
     }
 
     .section-title {
-      margin: 28px 0 14px;
-      font-size: 20px;
-      letter-spacing: -.015em;
+      margin: 0;
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
       color: var(--text);
-      padding-left: 4px;
     }
 
+    .section-hint {
+      font-size: 12.8px;
+      color: var(--subtle);
+    }
+
+    /* Steps grid */
     .steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
       margin-bottom: 20px;
     }
 
     .step-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 20px;
-      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 46px -26px rgba(0, 0, 0, 0.85);
       display: flex;
       flex-direction: column;
       gap: 16px;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .step-card:hover {
+      border-color: rgba(45, 212, 191, 0.3);
+      transform: translateY(-2px);
     }
 
     .step-head {
@@ -305,131 +446,231 @@
     }
 
     .step-num {
-      flex: 0 0 auto;
+      flex: 0 0 30px;
       width: 30px;
       height: 30px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      background: linear-gradient(135deg, #0d9488, #2563eb);
       color: #fff;
       font-weight: 800;
       font-size: 14px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 14px -6px rgba(79, 70, 229, .55);
+      box-shadow: 0 6px 16px -6px rgba(20, 184, 166, 0.7);
       margin-top: 2px;
     }
 
     .step-text {
       margin: 0;
-      font-size: 15px;
-      color: #1e293b;
+      font-size: 14.8px;
+      color: #cbd5e1;
     }
 
+    .step-text strong { color: #f8fafc; }
+
     .img-frame {
-      background: linear-gradient(180deg, #f8fafc, #f1f5f9);
-      border: 1px solid var(--border);
+      position: relative;
+      background: rgba(6, 10, 20, 0.78);
+      border: 1px solid var(--line);
       border-radius: 16px;
       padding: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex: 1;
+      cursor: zoom-in;
+      overflow: hidden;
     }
 
     .img-frame img {
       max-width: 100%;
-      max-height: 460px;
+      max-height: 440px;
       width: auto;
       height: auto;
       display: block;
       border-radius: 12px;
-      box-shadow: 0 12px 28px -12px rgba(15, 23, 42, .22);
+      box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.85);
+      transition: transform .22s ease;
     }
 
+    .img-frame:hover img {
+      transform: scale(1.015);
+    }
+
+    .img-hint {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 10, 19, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+
+    /* Notice */
     .aviso {
       display: flex;
       align-items: center;
       gap: 12px;
       background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
+      border: 1px solid var(--amber-line);
       color: var(--amber-text);
       border-radius: 16px;
-      padding: 15px 18px;
-      font-size: 14.8px;
+      padding: 14px 18px;
+      font-size: 14.2px;
       font-weight: 600;
-      box-shadow: var(--shadow-sm);
     }
 
+    /* Footer */
     .footer {
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
       margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
       font-size: 13px;
       color: var(--subtle);
     }
 
     .footer a {
-      color: var(--primary);
+      color: #5eead4;
       text-decoration: none;
       font-weight: 600;
     }
 
     .footer a:hover { text-decoration: underline; }
 
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(4, 7, 14, 0.88);
+      backdrop-filter: blur(10px);
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: min(96vw, 900px);
+      max-height: 90vh;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    @media (max-width: 720px) {
+      .features { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 520px) {
-      body { padding: 20px 12px 44px; }
-      .hero { padding: 24px 18px; border-radius: 20px; }
+      body { padding: 18px 12px 44px; }
+      .hero { padding: 24px 18px 22px; }
+      .dl-panel { padding: 15px 14px; }
       .btn { width: 100%; }
       .cta-note { width: 100%; text-align: center; }
+      .footer { justify-content: center; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pill::before { animation: none; }
+      .btn, .feature, .step-card, .img-frame img { transition: none; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="hero">
-      <div class="pill">Android · Gratis · Sin PC</div>
-      <h1>🚀 MediaFlow Local (Android)</h1>
-      <p class="lead">Convierte tu celular en tu propio MediaFlow con 1 solo botón, gratis y sin PC.</p>
+    <nav class="topbar" aria-label="Navegación">
+      <a class="back-link" href="index.html">← Addons de 01xKeven</a>
+      <span class="pill">Android · Gratis · Sin PC</span>
+    </nav>
 
-      <div class="features">
-        <div class="feature">
-          <span class="feature-dot">✓</span>
-          <span>Hace que los enlaces <strong>Externo</strong> se reproduzcan directo en Stremio (todavía pueden salir algunos como Externo).</span>
+    <div class="hero-shell">
+      <header class="hero">
+        <div class="hero-head">
+          <div class="hero-icon" aria-hidden="true">🚀</div>
+          <div>
+            <h1>MediaFlow Local</h1>
+            <p class="subtitle">Tu propio proxy desde el celular</p>
+          </div>
         </div>
-        <div class="feature">
-          <span class="feature-dot">✓</span>
-          <span>Te da un enlace fijo que nunca cambia (solo configuras Multi Bridge una vez).</span>
+        <p class="lead">Convierte tu Android en tu propio MediaFlow con un solo botón, gratis y sin necesidad de PC.</p>
+
+        <div class="features">
+          <div class="feature">
+            <span class="feature-ico" aria-hidden="true">⚡</span>
+            <span>Hace que los enlaces <strong>Externo</strong> se reproduzcan directo en Stremio (aún pueden salir algunos como Externo).</span>
+          </div>
+          <div class="feature">
+            <span class="feature-ico" aria-hidden="true">🔗</span>
+            <span>Te da una <strong>URL fija</strong> que nunca cambia: solo configuras Multi Bridge una vez.</span>
+          </div>
+          <div class="feature">
+            <span class="feature-ico" aria-hidden="true">📺</span>
+            <span>Una vez activo en tu celular, sirve en <strong>todos tus dispositivos</strong> con esa misma URL.</span>
+          </div>
         </div>
-        <div class="feature">
-          <span class="feature-dot">✓</span>
-          <span>Una vez activado en tu celular, lo puedes usar en todos tus dispositivos que tengan la misma URL puesta en el addon.</span>
+
+        <div class="dl-panel">
+          <div class="cta-row" id="descarga">
+            <button type="button" class="btn" id="btn-gate" onclick="iniciarDescarga()">
+              📲 Descargar APK
+            </button>
+            <a class="btn btn-ready" id="btn-real" href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer" style="display:none;">
+              ✅ Descargar APK ahora
+            </a>
+            <span class="cta-note" id="cta-note">Última versión firmada desde GitHub</span>
+          </div>
+
+          <div class="gate-box" id="gate-progress" aria-live="polite">
+            <p class="gate-msg" id="gate-msg">Preparando tu descarga… espera 10 s</p>
+            <div class="gate-bar"><span id="gate-fill"></span></div>
+            <p class="gate-sub">Esta breve espera mantiene la app 100% gratis. Gracias por tu apoyo.</p>
+          </div>
+
+          <div class="gate-box blocked" id="gate-blocked" aria-live="polite">
+            <p class="gate-msg">⚠️ Detectamos un bloqueador de anuncios o DNS privado (uBlock, AdGuard, NextDNS, Brave).</p>
+            <p class="gate-sub">Desactívalo un momento en esta página para apoyar el proyecto gratis y desbloquear la descarga.</p>
+            <button type="button" class="btn btn-sec" onclick="reintentarAnuncio()">🔄 Ya lo desactivé, reintentar</button>
+          </div>
         </div>
-      </div>
+      </header>
+    </div>
 
-      <div class="cta-row" id="descarga">
-        <button type="button" class="btn" id="btn-gate" onclick="iniciarDescarga()">
-          📲 Descargar APK
-        </button>
-        <a class="btn btn-ready" id="btn-real" href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer" style="display:none;">
-          ✅ Descargar APK ahora
-        </a>
-        <span class="cta-note" id="cta-note">Descarga la última versión desde GitHub</span>
-      </div>
-
-      <div class="gate-box" id="gate-progress" aria-live="polite">
-        <p class="gate-msg" id="gate-msg">Preparando tu descarga… espera 10 s</p>
-        <div class="gate-bar"><span id="gate-fill"></span></div>
-        <p class="gate-sub">Esta breve espera mantiene la app 100% gratis. Gracias por tu apoyo.</p>
-      </div>
-
-      <div class="gate-box blocked" id="gate-blocked" aria-live="polite">
-        <p class="gate-msg">⚠️ Detectamos un bloqueador de anuncios o DNS privado (uBlock, AdGuard, NextDNS, Brave).</p>
-        <p class="gate-sub" style="color:#92400e;margin:0 0 12px;">Desactívalo un momento en esta página para apoyar el proyecto gratis y desbloquear la descarga.</p>
-        <button type="button" class="btn btn-sec" onclick="reintentarAnuncio()">🔄 Ya lo desactivé, reintentar</button>
-      </div>
-    </header>
-
-    <h2 class="section-title">⭐ Pasos</h2>
+    <div class="section-head">
+      <h2 class="section-title">Instalación en 2 pasos</h2>
+      <span class="section-hint">Toca una imagen para ampliarla</span>
+    </div>
 
     <section class="steps">
       <article class="step-card">
@@ -437,8 +678,9 @@
           <span class="step-num">1</span>
           <p class="step-text">Abre la app, pulsa <strong>Activar MediaFlow</strong> y permite quitar el ahorro de batería.</p>
         </div>
-        <div class="img-frame">
-          <img src="img/mediaflow-app.jpg" alt="MediaFlow Local activo en Android con la URL fija y contraseña">
+        <div class="img-frame" role="button" tabindex="0" aria-label="Ampliar captura de MediaFlow Local" onclick="abrirImagen('img/mediaflow-app.jpg', 'MediaFlow Local activo en Android con la URL fija y contraseña')">
+          <img src="img/mediaflow-app.jpg" alt="MediaFlow Local activo en Android con la URL fija y contraseña" loading="lazy">
+          <span class="img-hint">Ampliar</span>
         </div>
       </article>
 
@@ -447,20 +689,27 @@
           <span class="step-num">2</span>
           <p class="step-text">Copia la URL fija y la contraseña, pégalo en los ajustes o página del addon y pulsa <strong>Instalar en Stremio</strong>.</p>
         </div>
-        <div class="img-frame">
-          <img src="img/mediaflow-multibridge.jpg" alt="Configuración de MediaFlow en Multi Bridge">
+        <div class="img-frame" role="button" tabindex="0" aria-label="Ampliar captura de configuración en Multi Bridge" onclick="abrirImagen('img/mediaflow-multibridge.jpg', 'Configuración de MediaFlow en Multi Bridge')">
+          <img src="img/mediaflow-multibridge.jpg" alt="Configuración de MediaFlow en Multi Bridge" loading="lazy">
+          <span class="img-hint">Ampliar</span>
         </div>
       </article>
     </section>
 
     <div class="aviso">
-      <span>⚠️</span>
+      <span aria-hidden="true">⚠️</span>
       <span>Mantén el celular conectado a internet mientras la uses.</span>
     </div>
 
     <footer class="footer">
-      <a href="#descarga" onclick="irADescarga(event)">Ver última versión en GitHub</a>
+      <span>MediaFlow Local para Android</span>
+      <a href="#descarga" onclick="irADescarga(event)">Ver última versión en GitHub →</a>
     </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="cerrarImagen()" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+    <button type="button" class="lightbox-close" onclick="cerrarImagen()" aria-label="Cerrar">×</button>
+    <img id="lightbox-img" src="" alt="">
   </div>
 
   <script>
@@ -629,6 +878,31 @@
           setTimeout(function () { window.iniciarDescarga(); }, 250);
         }
       };
+
+      window.abrirImagen = function (src, alt) {
+        var box = el('lightbox');
+        var img = el('lightbox-img');
+        img.src = src;
+        img.alt = alt || '';
+        box.classList.add('open');
+      };
+
+      window.cerrarImagen = function () {
+        el('lightbox').classList.remove('open');
+      };
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') window.cerrarImagen();
+      });
+
+      document.querySelectorAll('.img-frame').forEach(function (frame) {
+        frame.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            frame.click();
+          }
+        });
+      });
     })();
   </script>
 </body>
