@@ -165,15 +165,13 @@
     }
 
     .hero-icon {
-      width: 54px;
-      height: 54px;
-      flex: 0 0 54px;
+      width: 58px;
+      height: 58px;
+      flex: 0 0 58px;
       border-radius: 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      background: linear-gradient(140deg, rgba(20, 184, 166, 0.24), rgba(59, 130, 246, 0.24), rgba(123, 92, 255, 0.24));
+      object-fit: cover;
+      display: block;
+      background: #f1f5f9;
       border: 1px solid rgba(45, 212, 191, 0.34);
       box-shadow: 0 12px 26px -10px rgba(20, 184, 166, 0.45);
     }
@@ -598,7 +596,7 @@
     <div class="hero-shell">
       <header class="hero">
         <div class="hero-head">
-          <div class="hero-icon" aria-hidden="true">🚀</div>
+          <img class="hero-icon" src="img/mediaflow-logo.png" alt="Logo de MediaFlow Local">
           <div>
             <h1>MediaFlow Local</h1>
             <p class="subtitle">Tu propio proxy desde el celular</p>
