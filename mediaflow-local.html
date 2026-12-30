@@ -423,7 +423,7 @@
       </div>
 
       <div class="gate-box blocked" id="gate-blocked" aria-live="polite">
-        <p class="gate-msg">⚠️ Detectamos un bloqueador de anuncios o DNS privado (AdGuard, NextDNS, Brave).</p>
+        <p class="gate-msg">⚠️ Detectamos un bloqueador de anuncios o DNS privado (uBlock, AdGuard, NextDNS, Brave).</p>
         <p class="gate-sub" style="color:#92400e;margin:0 0 12px;">Desactívalo un momento en esta página para apoyar el proyecto gratis y desbloquear la descarga.</p>
         <button type="button" class="btn btn-sec" onclick="reintentarAnuncio()">🔄 Ya lo desactivé, reintentar</button>
       </div>
@@ -471,25 +471,79 @@
 
       function el(id) { return document.getElementById(id); }
 
+      function checkBaitElement() {
+        try {
+          var bait = document.createElement('div');
+          bait.className = 'adsbox ad-banner ad-unit pub_300x250 pub_300x250m pub_728x90 text-ad textAd text_ad adsbygoogle banner-ad';
+          bait.setAttribute('aria-hidden', 'true');
+          bait.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:10px;height:10px;display:block;visibility:visible;pointer-events:none;';
+          bait.innerHTML = '&nbsp;';
+          document.body.appendChild(bait);
+          var cs = window.getComputedStyle ? window.getComputedStyle(bait) : null;
+          var rect = bait.getBoundingClientRect ? bait.getBoundingClientRect() : { width: 10, height: 10 };
+          var blocked = (
+            bait.offsetHeight === 0 ||
+            bait.offsetWidth === 0 ||
+            rect.height === 0 ||
+            rect.width === 0 ||
+            (cs && (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0'))
+          );
+          bait.parentNode.removeChild(bait);
+          return blocked;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function probeUrls(urls, cb) {
+        var idx = 0;
+        var failed = 0;
+        var finished = false;
+        var timer = setTimeout(function () {
+          if (finished) return;
+          finished = true;
+          cb(failed >= 1);
+        }, 2500);
+        urls.forEach(function (u) {
+          fetch(u, { method: 'GET', mode: 'no-cors', cache: 'no-store' })
+            .then(function () {
+              idx++;
+              if (idx >= urls.length && !finished) {
+                finished = true;
+                clearTimeout(timer);
+                cb(failed >= 1);
+              }
+            })
+            .catch(function () {
+              failed++;
+              idx++;
+              if (!finished) {
+                finished = true;
+                clearTimeout(timer);
+                cb(true);
+              }
+            });
+        });
+      }
+
       function verificarBloqueador(cb) {
         var st = window.__mtState || { loaded: 0, failed: 0, total: 3 };
-        if (st.loaded > 0) { cb(false); return; }
-        if (st.failed >= st.total) { cb(true); return; }
-        var done = false;
-        function finish(blocked) {
-          if (done) return;
-          done = true;
-          cb(blocked);
-        }
-        var timer = setTimeout(function () {
-          finish(st.loaded === 0 && st.failed >= 2);
-        }, 2200);
-        fetch('https://nap5k.com/tag.min.js', { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
-          .then(function () { clearTimeout(timer); finish(false); })
-          .catch(function () {
-            clearTimeout(timer);
-            finish(true);
-          });
+        // 1) Filtros cosméticos (uBlock Origin, AdGuard, Brave, etc.)
+        if (checkBaitElement()) { cb(true); return; }
+        // 2) Scripts Monetag bloqueados por red o DNS
+        if (st.failed >= 2) { cb(true); return; }
+        // 3) Comprobación activa de red en las 3 zonas Monetag + EasyList
+        probeUrls([
+          'https://nap5k.com/tag.min.js',
+          'https://n6wxm.com/vignette.min.js',
+          'https://al5sm.com/tag.min.js'
+        ], function (netBlocked) {
+          if (netBlocked || st.failed >= 1) {
+            cb(true);
+          } else {
+            cb(false);
+          }
+        });
       }
 
       function mostrarBloqueo() {
