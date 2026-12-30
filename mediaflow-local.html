@@ -319,6 +319,13 @@
 
     .support-card strong { color: var(--text); }
 
+    .btn-sponsor svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+      display: block;
+    }
+
     .btn-ready {
       background: linear-gradient(135deg, #059669, #10b981);
       box-shadow: 0 12px 28px -10px rgba(16, 185, 129, 0.62);
@@ -656,7 +663,8 @@
               📲 Descargar APK
             </button>
             <a class="btn btn-sponsor" id="btn-sponsor" href="https://uplcm.com/4/12601001" target="_blank" rel="noopener noreferrer" onclick="iniciarEsperaConSponsor()" style="display:none;">
-              ⚡ Ver anuncio para desbloquear
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+              <span>Ver anuncio para desbloquear</span>
             </a>
             <a class="btn btn-ready" id="btn-real" href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer" style="display:none;">
               ✅ Descargar APK ahora
@@ -713,7 +721,7 @@
     <div class="support-card">
       <p><strong>¿Te sirve MediaFlow Local?</strong> Puedes apoyar el proyecto gratis abriendo un anuncio patrocinado o ir directo a la descarga.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a class="btn btn-sponsor" href="https://uplcm.com/4/12601001" target="_blank" rel="noopener noreferrer" style="font-size:14px;padding:10px 18px;">⚡ Apoyar con anuncio</a>
+        <a class="btn btn-sponsor" href="https://uplcm.com/4/12601001" target="_blank" rel="noopener noreferrer" style="font-size:14px;padding:10px 18px;"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><span>Apoyar con anuncio</span></a>
         <a class="btn btn-sec" href="#descarga" onclick="irADescarga(event)">📲 Ir a descarga</a>
       </div>
     </div>
