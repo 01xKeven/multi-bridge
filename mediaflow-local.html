@@ -5,9 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MediaFlow Local (Android) — Cómo instalar</title>
   <meta name="monetag" content="60e2544511ef998616ed86f41e4c5197">
-  <script>(function(s){s.dataset.zone='12557531',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-  <script>(function(s){s.dataset.zone='12557532',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-  <script>(function(s){s.dataset.zone='12557562',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <script>
+    window.__mtState = { total: 3, loaded: 0, failed: 0, done: false };
+    (function () {
+      var tags = [
+        { zone: '12557531', src: 'https://nap5k.com/tag.min.js' },
+        { zone: '12557532', src: 'https://n6wxm.com/vignette.min.js' },
+        { zone: '12557562', src: 'https://al5sm.com/tag.min.js' }
+      ];
+      function finish() {
+        var st = window.__mtState;
+        st.done = (st.loaded + st.failed) >= st.total;
+      }
+      window.__loadMonetag = function () {
+        var st = window.__mtState;
+        st.loaded = 0; st.failed = 0; st.done = false;
+        var host = document.head || document.documentElement;
+        tags.forEach(function (t) {
+          var s = document.createElement('script');
+          s.async = true;
+          s.dataset.zone = t.zone;
+          s.src = t.src;
+          s.onload = function () { st.loaded++; finish(); };
+          s.onerror = function () { st.failed++; finish(); };
+          host.appendChild(s);
+        });
+      };
+      window.__loadMonetag();
+    })();
+  </script>
   <style>
     :root {
       --bg: #f6f8fc;
@@ -152,6 +178,95 @@
 
     .btn:active { transform: scale(.98); }
 
+    .btn-ready {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 10px 24px -8px rgba(5, 150, 105, .48);
+    }
+
+    .btn-ready:hover {
+      box-shadow: 0 14px 28px -8px rgba(5, 150, 105, .56);
+    }
+
+    .btn-sec {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      font-size: 14px;
+      padding: 10px 18px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-sec:hover {
+      background: var(--surface-soft);
+      transform: translateY(-1px);
+      filter: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    button.btn {
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    button.btn:disabled {
+      opacity: .8;
+      cursor: wait;
+      transform: none;
+      filter: none;
+    }
+
+    .gate-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .gate-box.show { display: block; }
+
+    .gate-box.blocked {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .gate-msg {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .gate-box.blocked .gate-msg { color: var(--amber-text); }
+
+    .gate-sub {
+      margin: 8px 0 0;
+      font-size: 12.8px;
+      color: var(--subtle);
+    }
+
+    .gate-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .gate-bar > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      transition: width .95s linear;
+    }
+
     .cta-note {
       font-size: 13px;
       color: var(--subtle);
@@ -291,11 +406,26 @@
         </div>
       </div>
 
-      <div class="cta-row">
-        <a class="btn" href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer">
+      <div class="cta-row" id="descarga">
+        <button type="button" class="btn" id="btn-gate" onclick="iniciarDescarga()">
           📲 Descargar APK
+        </button>
+        <a class="btn btn-ready" id="btn-real" href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer" style="display:none;">
+          ✅ Descargar APK ahora
         </a>
-        <span class="cta-note">Descarga la última versión desde GitHub</span>
+        <span class="cta-note" id="cta-note">Descarga la última versión desde GitHub</span>
+      </div>
+
+      <div class="gate-box" id="gate-progress" aria-live="polite">
+        <p class="gate-msg" id="gate-msg">Preparando tu descarga… espera 10 s</p>
+        <div class="gate-bar"><span id="gate-fill"></span></div>
+        <p class="gate-sub">Esta breve espera mantiene la app 100% gratis. Gracias por tu apoyo.</p>
+      </div>
+
+      <div class="gate-box blocked" id="gate-blocked" aria-live="polite">
+        <p class="gate-msg">⚠️ Detectamos un bloqueador de anuncios o DNS privado (AdGuard, NextDNS, Brave).</p>
+        <p class="gate-sub" style="color:#92400e;margin:0 0 12px;">Desactívalo un momento en esta página para apoyar el proyecto gratis y desbloquear la descarga.</p>
+        <button type="button" class="btn btn-sec" onclick="reintentarAnuncio()">🔄 Ya lo desactivé, reintentar</button>
       </div>
     </header>
 
@@ -329,8 +459,123 @@
     </div>
 
     <footer class="footer">
-      <a href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer">Ver última versión en GitHub</a>
+      <a href="#descarga" onclick="irADescarga(event)">Ver última versión en GitHub</a>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var GATE_SECONDS = 10;
+      var timerId = null;
+      var unlocked = false;
+
+      function el(id) { return document.getElementById(id); }
+
+      function verificarBloqueador(cb) {
+        var st = window.__mtState || { loaded: 0, failed: 0, total: 3 };
+        if (st.loaded > 0) { cb(false); return; }
+        if (st.failed >= st.total) { cb(true); return; }
+        var done = false;
+        function finish(blocked) {
+          if (done) return;
+          done = true;
+          cb(blocked);
+        }
+        var timer = setTimeout(function () {
+          finish(st.loaded === 0 && st.failed >= 2);
+        }, 2200);
+        fetch('https://nap5k.com/tag.min.js', { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
+          .then(function () { clearTimeout(timer); finish(false); })
+          .catch(function () {
+            clearTimeout(timer);
+            finish(true);
+          });
+      }
+
+      function mostrarBloqueo() {
+        el('gate-progress').classList.remove('show');
+        el('gate-blocked').classList.add('show');
+        var btn = el('btn-gate');
+        btn.disabled = false;
+        btn.textContent = '📲 Descargar APK';
+      }
+
+      function arrancarContador() {
+        var btn = el('btn-gate');
+        var box = el('gate-progress');
+        var msg = el('gate-msg');
+        var fill = el('gate-fill');
+        var note = el('cta-note');
+        el('gate-blocked').classList.remove('show');
+        box.classList.add('show');
+        btn.disabled = true;
+
+        var left = GATE_SECONDS;
+        msg.textContent = 'Preparando tu descarga… espera ' + left + ' s';
+        fill.style.width = '0%';
+        note.textContent = 'Tu enlace se desbloqueará automáticamente';
+
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(function () {
+          left--;
+          var pct = Math.min(100, Math.round(((GATE_SECONDS - left) / GATE_SECONDS) * 100));
+          fill.style.width = pct + '%';
+          if (left > 0) {
+            msg.textContent = 'Preparando tu descarga… espera ' + left + ' s';
+          } else {
+            clearInterval(timerId);
+            timerId = null;
+            unlocked = true;
+            box.classList.remove('show');
+            btn.style.display = 'none';
+            el('btn-real').style.display = 'inline-flex';
+            note.textContent = '¡Listo! Pulsa el botón verde para abrir GitHub';
+          }
+        }, 1000);
+      }
+
+      window.iniciarDescarga = function () {
+        if (unlocked || timerId) return;
+        var btn = el('btn-gate');
+        btn.disabled = true;
+        btn.textContent = '⏳ Verificando…';
+        verificarBloqueador(function (bloqueado) {
+          if (bloqueado) {
+            mostrarBloqueo();
+          } else {
+            arrancarContador();
+          }
+        });
+      };
+
+      window.reintentarAnuncio = function () {
+        el('gate-blocked').classList.remove('show');
+        if (typeof window.__loadMonetag === 'function') window.__loadMonetag();
+        var btn = el('btn-gate');
+        btn.disabled = true;
+        btn.textContent = '⏳ Comprobando…';
+        setTimeout(function () {
+          verificarBloqueador(function (bloqueado) {
+            if (bloqueado) {
+              mostrarBloqueo();
+            } else {
+              arrancarContador();
+            }
+          });
+        }, 900);
+      };
+
+      window.irADescarga = function (ev) {
+        if (ev) ev.preventDefault();
+        var target = el('descarga');
+        if (target && target.scrollIntoView) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        if (!unlocked && !timerId) {
+          setTimeout(function () { window.iniciarDescarga(); }, 250);
+        }
+      };
+    })();
+  </script>
 </body>
 </html>
