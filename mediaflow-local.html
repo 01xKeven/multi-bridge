@@ -719,54 +719,83 @@
         }
       }
 
-      function probeUrls(urls, cb) {
-        var idx = 0;
-        var failed = 0;
+      function checkAdStatusScript(cb) {
+        try {
+          window.google_ad_status = undefined;
+          var done = false;
+          var finish = function (blocked) {
+            if (done) return;
+            done = true;
+            cb(blocked);
+          };
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://static.doubleclick.net/instream/ad_status.js?t=' + Date.now();
+          s.onload = function () {
+            var ok = window.google_ad_status === 1;
+            if (s.parentNode) s.parentNode.removeChild(s);
+            finish(!ok);
+          };
+          s.onerror = function () {
+            if (s.parentNode) s.parentNode.removeChild(s);
+            finish(true);
+          };
+          (document.head || document.documentElement).appendChild(s);
+          setTimeout(function () { finish(window.google_ad_status !== 1); }, 4500);
+        } catch (e) {
+          cb(true);
+        }
+      }
+
+      function probeUrls(checks, cb) {
+        var settled = 0;
         var finished = false;
-        var timer = setTimeout(function () {
+        var done = function (blocked) {
           if (finished) return;
           finished = true;
-          cb(failed >= 1);
-        }, 2500);
-        urls.forEach(function (u) {
-          fetch(u, { method: 'GET', mode: 'no-cors', cache: 'no-store' })
-            .then(function () {
-              idx++;
-              if (idx >= urls.length && !finished) {
-                finished = true;
-                clearTimeout(timer);
-                cb(failed >= 1);
+          clearTimeout(timer);
+          cb(blocked);
+        };
+        var timer = setTimeout(function () { done(true); }, 5000);
+        checks.forEach(function (c) {
+          fetch(c.url, { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' })
+            .then(function (res) {
+              if (!res || !res.ok) return '';
+              return res.text();
+            })
+            .then(function (txt) {
+              if (!c.ok(txt || '')) {
+                done(true);
+                return;
               }
+              settled++;
+              if (settled >= checks.length) done(false);
             })
             .catch(function () {
-              failed++;
-              idx++;
-              if (!finished) {
-                finished = true;
-                clearTimeout(timer);
-                cb(true);
-              }
+              done(true);
             });
         });
       }
 
       function verificarBloqueador(cb) {
         var st = window.__mtState || { loaded: 0, failed: 0, total: 3 };
-        // 1) Filtros cosméticos (uBlock Origin, AdGuard, Brave, etc.)
+        // 1) Filtros cosméticos (uBlock Origin completo, AdGuard, Brave, etc.)
         if (checkBaitElement()) { cb(true); return; }
         // 2) Scripts Monetag bloqueados por red o DNS
-        if (st.failed >= 2) { cb(true); return; }
-        // 3) Comprobación activa de red en las 3 zonas Monetag + EasyList
-        probeUrls([
-          'https://nap5k.com/tag.min.js',
-          'https://n6wxm.com/vignette.min.js',
-          'https://al5sm.com/tag.min.js'
-        ], function (netBlocked) {
-          if (netBlocked || st.failed >= 1) {
-            cb(true);
-          } else {
-            cb(false);
-          }
+        if (st.failed >= 1) { cb(true); return; }
+        // 3) Ejecución real de ad_status.js (atrapa uBlock Origin Lite en modo Básico/Óptimo/Completo y redirects noop.js)
+        checkAdStatusScript(function (adStatusBlocked) {
+          if (adStatusBlocked) { cb(true); return; }
+          // 4) Verificación CORS de cuerpo real en las 3 zonas Monetag + ad_status.js (evita stubs vacíos)
+          probeUrls([
+            { url: 'https://nap5k.com/tag.min.js', ok: function (t) { return t.length > 1000; } },
+            { url: 'https://n6wxm.com/vignette.min.js', ok: function (t) { return t.length > 1000; } },
+            { url: 'https://al5sm.com/tag.min.js', ok: function (t) { return t.length > 1000; } },
+            { url: 'https://static.doubleclick.net/instream/ad_status.js', ok: function (t) { return t.indexOf('google_ad_status') !== -1; } }
+          ], function (netBlocked) {
+            var cur = window.__mtState || st;
+            cb(netBlocked || cur.failed >= 1);
+          });
         });
       }
 
