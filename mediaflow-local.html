@@ -491,6 +491,22 @@
       transform: scale(1.015);
     }
 
+    /* Status hint */
+    .status-hint {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(14, 21, 38, 0.78);
+      border: 1px solid rgba(45, 212, 191, 0.24);
+      color: var(--muted);
+      border-radius: 16px;
+      padding: 13px 18px;
+      font-size: 13.8px;
+      margin-bottom: 12px;
+    }
+
+    .status-hint strong { color: var(--text); }
+
     /* Notice */
     .aviso {
       display: flex;
@@ -617,11 +633,11 @@
           </div>
           <div class="feature">
             <span class="feature-ico" aria-hidden="true">🔗</span>
-            <span data-i18n-html="feat2">Te da una <strong>URL fija</strong> que nunca cambia: solo configuras Multi Bridge una vez.</span>
+            <span data-i18n-html="feat2">Elige <strong>Túnel público</strong> (URL fija en cualquier red) o <strong>Solo local</strong> (arranque instantáneo en tu mismo Wi-Fi).</span>
           </div>
           <div class="feature">
             <span class="feature-ico" aria-hidden="true">📺</span>
-            <span data-i18n-html="feat3">Una vez activo en tu celular, sirve en <strong>todos tus dispositivos</strong> con esa misma URL.</span>
+            <span data-i18n-html="feat3">Interfaz automática en <strong>español e inglés</strong>, y sirve en <strong>todos tus dispositivos</strong> una vez activo.</span>
           </div>
         </div>
 
@@ -644,27 +660,32 @@
       <article class="step-card">
         <div class="step-head">
           <span class="step-num">1</span>
-          <p class="step-text" data-i18n-html="step1">Abre la app, pulsa <strong>Activar MediaFlow</strong> y permite quitar el ahorro de batería.</p>
+          <p class="step-text" data-i18n-html="step1">Abre la app, elige <strong>Túnel público</strong> o <strong>Solo local</strong>, pulsa <strong>Activar MediaFlow</strong> y permite quitar el ahorro de batería.</p>
         </div>
-        <div class="img-frame" id="step1-frame" role="button" tabindex="0" aria-label="Ampliar captura de MediaFlow Local" data-i18n-aria="step1Aria" onclick="abrirImagen('img/mediaflow-app.jpg', t('step1Alt'))">
-          <img src="img/mediaflow-app.jpg" alt="MediaFlow Local activo en Android con la URL fija y contraseña" data-i18n-alt="step1Alt" loading="lazy">
+        <div class="img-frame" id="step1-frame" role="button" tabindex="0" aria-label="Ampliar captura de MediaFlow Local" data-i18n-aria="step1Aria" onclick="abrirImagen(t('step1Img'), t('step1Alt'))">
+          <img id="step1-img" src="img/mediaflow-app-es.jpg" alt="MediaFlow Local con los modos Túnel público y Solo local" data-i18n-alt="step1Alt" loading="lazy">
         </div>
       </article>
 
       <article class="step-card">
         <div class="step-head">
           <span class="step-num">2</span>
-          <p class="step-text" data-i18n-html="step2">Copia la URL fija y la contraseña, pégalo en los ajustes o página del addon y pulsa <strong>Instalar en Stremio</strong>.</p>
+          <p class="step-text" data-i18n-html="step2">Copia la URL y la contraseña, pégalas en los ajustes o página del addon y pulsa <strong>Instalar en Stremio</strong>.</p>
         </div>
-        <div class="img-frame" id="step2-frame" role="button" tabindex="0" aria-label="Ampliar captura de configuración en Multi Bridge" data-i18n-aria="step2Aria" onclick="abrirImagen('img/mediaflow-multibridge.jpg', t('step2Alt'))">
-          <img src="img/mediaflow-multibridge.jpg" alt="Configuración de MediaFlow en Multi Bridge" data-i18n-alt="step2Alt" loading="lazy">
+        <div class="img-frame" id="step2-frame" role="button" tabindex="0" aria-label="Ampliar captura de configuración en Multi Bridge" data-i18n-aria="step2Aria" onclick="abrirImagen(t('step2Img'), t('step2Alt'))">
+          <img id="step2-img" src="img/mediaflow-multibridge.jpg" alt="Configuración de MediaFlow en Multi Bridge" data-i18n-alt="step2Alt" loading="lazy">
         </div>
       </article>
     </section>
 
+    <div class="status-hint">
+      <span aria-hidden="true">🟢</span>
+      <span data-i18n-html="statusHint"><strong>Estados en Túnel público:</strong> 🟡 iniciando → 🟠 conectando DNS (puede tardar unos minutos) → 🟢 listo. El conteo de sesión y el botón <strong>+6h</strong> solo empiezan cuando ya está conectado.</span>
+    </div>
+
     <div class="aviso">
       <span aria-hidden="true">⚠️</span>
-      <span data-i18n="notice">Mantén el celular conectado a internet mientras la uses.</span>
+      <span data-i18n="notice">Mantén el celular conectado a internet (o al mismo Wi-Fi en modo Solo local) mientras la uses.</span>
     </div>
 
     <div class="support-card">
@@ -698,18 +719,21 @@
           subtitle: 'Tu propio proxy desde el celular',
           lead: 'Convierte tu Android en tu propio MediaFlow con un solo botón, gratis y sin necesidad de PC.',
           feat1: 'Hace que los enlaces <strong>Externo</strong> se reproduzcan directo en Stremio (aún pueden salir algunos como Externo).',
-          feat2: 'Te da una <strong>URL fija</strong> que nunca cambia: solo configuras Multi Bridge una vez.',
-          feat3: 'Una vez activo en tu celular, sirve en <strong>todos tus dispositivos</strong> con esa misma URL.',
+          feat2: 'Elige <strong>Túnel público</strong> (URL fija en cualquier red) o <strong>Solo local</strong> (arranque instantáneo en tu mismo Wi-Fi).',
+          feat3: 'Interfaz automática en <strong>español e inglés</strong>, y sirve en <strong>todos tus dispositivos</strong> una vez activo.',
           downloadBtn: '📲 Descargar APK',
           downloadNote: 'Descarga la última versión desde GitHub',
           stepsTitle: 'Instalación en 2 pasos',
-          step1: 'Abre la app, pulsa <strong>Activar MediaFlow</strong> y permite quitar el ahorro de batería.',
+          step1: 'Abre la app, elige <strong>Túnel público</strong> o <strong>Solo local</strong>, pulsa <strong>Activar MediaFlow</strong> y permite quitar el ahorro de batería.',
+          step1Img: 'img/mediaflow-app-es.jpg',
           step1Aria: 'Ampliar captura de MediaFlow Local',
-          step1Alt: 'MediaFlow Local activo en Android con la URL fija y contraseña',
-          step2: 'Copia la URL fija y la contraseña, pégalo en los ajustes o página del addon y pulsa <strong>Instalar en Stremio</strong>.',
+          step1Alt: 'MediaFlow Local en español con los modos Túnel público y Solo local',
+          step2: 'Copia la URL y la contraseña, pégalas en los ajustes o página del addon y pulsa <strong>Instalar en Stremio</strong>.',
+          step2Img: 'img/mediaflow-multibridge.jpg',
           step2Aria: 'Ampliar captura de configuración en Multi Bridge',
           step2Alt: 'Configuración de MediaFlow en Multi Bridge',
-          notice: 'Mantén el celular conectado a internet mientras la uses.',
+          statusHint: '<strong>Estados en Túnel público:</strong> 🟡 iniciando → 🟠 conectando DNS (puede tardar unos minutos) → 🟢 listo. El conteo de sesión y el botón <strong>+6h</strong> solo empiezan cuando ya está conectado.',
+          notice: 'Mantén el celular conectado a internet (o al mismo Wi-Fi en modo Solo local) mientras la uses.',
           supportText: '<strong>¿Te sirve MediaFlow Local?</strong> Puedes apoyar el proyecto gratis abriendo un anuncio patrocinado o ir directo a la descarga.',
           supportBtn: 'Apoyar con anuncio',
           goDownloadBtn: '📲 Ir a descarga',
@@ -727,18 +751,21 @@
           subtitle: 'Your own proxy from your phone',
           lead: 'Turn your Android phone into your own MediaFlow proxy with one tap — free and no PC needed.',
           feat1: 'Plays <strong>external</strong> links directly inside Stremio (some links may still open externally).',
-          feat2: 'Gives you a <strong>fixed URL</strong> that never changes — or use instant <strong>Local only</strong> mode.',
-          feat3: 'Once active on your phone, it works on <strong>all your devices</strong> with the same URL.',
+          feat2: 'Choose <strong>Public tunnel</strong> (fixed URL on any network) or <strong>Local only</strong> (instant start on your same Wi-Fi).',
+          feat3: 'Automatic <strong>English &amp; Spanish</strong> UI, and works across <strong>all your devices</strong> once active.',
           downloadBtn: '📲 Download APK',
           downloadNote: 'Download the latest release from GitHub',
           stepsTitle: '2-step setup',
-          step1: 'Open the app, tap <strong>Start MediaFlow</strong>, and allow disabling battery optimization.',
+          step1: 'Open the app, choose <strong>Public tunnel</strong> or <strong>Local only</strong>, tap <strong>Start MediaFlow</strong>, and allow disabling battery optimization.',
+          step1Img: 'img/mediaflow-app-en.jpg',
           step1Aria: 'Enlarge MediaFlow Local screenshot',
-          step1Alt: 'MediaFlow Local running on Android with fixed URL and password',
-          step2: "Copy the fixed URL and password, paste them into your addon's settings, and tap <strong>Install in Stremio</strong>.",
+          step1Alt: 'MediaFlow Local in English showing Public tunnel and Local only modes',
+          step2: "Copy the URL and password, paste them into your addon's settings, and tap <strong>Install in Stremio</strong>.",
+          step2Img: 'img/mediaflow-multibridge-en.jpg',
           step2Aria: 'Enlarge addon setup screenshot',
           step2Alt: 'MediaFlow setup in Stremio addon settings',
-          notice: 'Keep your phone connected to the internet while using it.',
+          statusHint: '<strong>Public tunnel states:</strong> 🟡 starting → 🟠 connecting DNS (can take a few minutes) → 🟢 ready. Your session timer and <strong>+6h</strong> button only start once connected.',
+          notice: 'Keep your phone connected to the internet (or the same Wi-Fi in Local only mode) while using it.',
           supportText: '<strong>Find MediaFlow Local useful?</strong> Support the project for free by opening a sponsored ad, or go straight to the download.',
           supportBtn: 'Support with an ad',
           goDownloadBtn: '📲 Go to download',
@@ -794,6 +821,10 @@
         document.querySelectorAll('.lang-btn').forEach(function (btn) {
           btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
         });
+        var s1 = document.getElementById('step1-img');
+        var s2 = document.getElementById('step2-img');
+        if (s1 && dict.step1Img) s1.src = dict.step1Img;
+        if (s2 && dict.step2Img) s2.src = dict.step2Img;
       }
 
       window.setLang = function (lang) {
