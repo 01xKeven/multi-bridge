@@ -109,6 +109,44 @@
       transform: translateX(-2px);
     }
 
+    .topbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--line);
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color .15s ease, background .15s ease;
+    }
+
+    .lang-btn:hover { color: var(--text); }
+
+    .lang-btn.active {
+      background: rgba(45, 212, 191, 0.18);
+      color: #99f6e4;
+    }
+
     .pill {
       display: inline-flex;
       align-items: center;
@@ -550,100 +588,221 @@
 </head>
 <body>
   <div class="wrap">
-    <nav class="topbar" aria-label="Navegación">
-      <a class="back-link" href="index.html">← Addons de 01xKeven</a>
-      <span class="pill">Android · Gratis · Sin PC</span>
+    <nav class="topbar" aria-label="Navegación" data-i18n-aria="navAria">
+      <a class="back-link" href="index.html" data-i18n="backLink">← Addons de 01xKeven</a>
+      <div class="topbar-right">
+        <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+        </div>
+        <span class="pill" data-i18n="pill">Android · Gratis · Sin PC</span>
+      </div>
     </nav>
 
     <div class="hero-shell">
       <header class="hero">
         <div class="hero-head">
-          <img class="hero-icon" src="img/mediaflow-logo.png" alt="Logo de MediaFlow Local">
+          <img class="hero-icon" src="img/mediaflow-logo.png" alt="Logo de MediaFlow Local" data-i18n-alt="logoAlt">
           <div>
             <h1>MediaFlow Local</h1>
-            <p class="subtitle">Tu propio proxy desde el celular</p>
+            <p class="subtitle" data-i18n="subtitle">Tu propio proxy desde el celular</p>
           </div>
         </div>
-        <p class="lead">Convierte tu Android en tu propio MediaFlow con un solo botón, gratis y sin necesidad de PC.</p>
+        <p class="lead" data-i18n="lead">Convierte tu Android en tu propio MediaFlow con un solo botón, gratis y sin necesidad de PC.</p>
 
         <div class="features">
           <div class="feature">
             <span class="feature-ico" aria-hidden="true">⚡</span>
-            <span>Hace que los enlaces <strong>Externo</strong> se reproduzcan directo en Stremio (aún pueden salir algunos como Externo).</span>
+            <span data-i18n-html="feat1">Hace que los enlaces <strong>Externo</strong> se reproduzcan directo en Stremio (aún pueden salir algunos como Externo).</span>
           </div>
           <div class="feature">
             <span class="feature-ico" aria-hidden="true">🔗</span>
-            <span>Te da una <strong>URL fija</strong> que nunca cambia: solo configuras Multi Bridge una vez.</span>
+            <span data-i18n-html="feat2">Te da una <strong>URL fija</strong> que nunca cambia: solo configuras Multi Bridge una vez.</span>
           </div>
           <div class="feature">
             <span class="feature-ico" aria-hidden="true">📺</span>
-            <span>Una vez activo en tu celular, sirve en <strong>todos tus dispositivos</strong> con esa misma URL.</span>
+            <span data-i18n-html="feat3">Una vez activo en tu celular, sirve en <strong>todos tus dispositivos</strong> con esa misma URL.</span>
           </div>
         </div>
 
         <div class="dl-panel">
           <div class="cta-row" id="descarga">
-            <a class="btn" href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer">
+            <a class="btn" href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="downloadBtn">
               📲 Descargar APK
             </a>
-            <span class="cta-note">Descarga la última versión desde GitHub</span>
+            <span class="cta-note" data-i18n="downloadNote">Descarga la última versión desde GitHub</span>
           </div>
         </div>
       </header>
     </div>
 
     <div class="section-head">
-      <h2 class="section-title">Instalación en 2 pasos</h2>
+      <h2 class="section-title" data-i18n="stepsTitle">Instalación en 2 pasos</h2>
     </div>
 
     <section class="steps">
       <article class="step-card">
         <div class="step-head">
           <span class="step-num">1</span>
-          <p class="step-text">Abre la app, pulsa <strong>Activar MediaFlow</strong> y permite quitar el ahorro de batería.</p>
+          <p class="step-text" data-i18n-html="step1">Abre la app, pulsa <strong>Activar MediaFlow</strong> y permite quitar el ahorro de batería.</p>
         </div>
-        <div class="img-frame" role="button" tabindex="0" aria-label="Ampliar captura de MediaFlow Local" onclick="abrirImagen('img/mediaflow-app.jpg', 'MediaFlow Local activo en Android con la URL fija y contraseña')">
-          <img src="img/mediaflow-app.jpg" alt="MediaFlow Local activo en Android con la URL fija y contraseña" loading="lazy">
+        <div class="img-frame" id="step1-frame" role="button" tabindex="0" aria-label="Ampliar captura de MediaFlow Local" data-i18n-aria="step1Aria" onclick="abrirImagen('img/mediaflow-app.jpg', t('step1Alt'))">
+          <img src="img/mediaflow-app.jpg" alt="MediaFlow Local activo en Android con la URL fija y contraseña" data-i18n-alt="step1Alt" loading="lazy">
         </div>
       </article>
 
       <article class="step-card">
         <div class="step-head">
           <span class="step-num">2</span>
-          <p class="step-text">Copia la URL fija y la contraseña, pégalo en los ajustes o página del addon y pulsa <strong>Instalar en Stremio</strong>.</p>
+          <p class="step-text" data-i18n-html="step2">Copia la URL fija y la contraseña, pégalo en los ajustes o página del addon y pulsa <strong>Instalar en Stremio</strong>.</p>
         </div>
-        <div class="img-frame" role="button" tabindex="0" aria-label="Ampliar captura de configuración en Multi Bridge" onclick="abrirImagen('img/mediaflow-multibridge.jpg', 'Configuración de MediaFlow en Multi Bridge')">
-          <img src="img/mediaflow-multibridge.jpg" alt="Configuración de MediaFlow en Multi Bridge" loading="lazy">
+        <div class="img-frame" id="step2-frame" role="button" tabindex="0" aria-label="Ampliar captura de configuración en Multi Bridge" data-i18n-aria="step2Aria" onclick="abrirImagen('img/mediaflow-multibridge.jpg', t('step2Alt'))">
+          <img src="img/mediaflow-multibridge.jpg" alt="Configuración de MediaFlow en Multi Bridge" data-i18n-alt="step2Alt" loading="lazy">
         </div>
       </article>
     </section>
 
     <div class="aviso">
       <span aria-hidden="true">⚠️</span>
-      <span>Mantén el celular conectado a internet mientras la uses.</span>
+      <span data-i18n="notice">Mantén el celular conectado a internet mientras la uses.</span>
     </div>
 
     <div class="support-card">
-      <p><strong>¿Te sirve MediaFlow Local?</strong> Puedes apoyar el proyecto gratis abriendo un anuncio patrocinado o ir directo a la descarga.</p>
+      <p data-i18n-html="supportText"><strong>¿Te sirve MediaFlow Local?</strong> Puedes apoyar el proyecto gratis abriendo un anuncio patrocinado o ir directo a la descarga.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a class="btn btn-sponsor" href="https://uplcm.com/4/12601001" target="_blank" rel="noopener noreferrer" style="font-size:14px;padding:10px 18px;"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><span>Apoyar con anuncio</span></a>
-        <a class="btn btn-sec" href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer">📲 Ir a descarga</a>
+        <a class="btn btn-sponsor" href="https://uplcm.com/4/12601001" target="_blank" rel="noopener noreferrer" style="font-size:14px;padding:10px 18px;"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><span data-i18n="supportBtn">Apoyar con anuncio</span></a>
+        <a class="btn btn-sec" href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="goDownloadBtn">📲 Ir a descarga</a>
       </div>
     </div>
 
     <footer class="footer">
-      <span>MediaFlow Local para Android</span>
-      <a href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer">Ver última versión en GitHub →</a>
+      <span data-i18n="footerLeft">MediaFlow Local para Android</span>
+      <a href="https://github.com/01xKeven/mediaflow-local-android/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="footerLink">Ver última versión en GitHub →</a>
     </footer>
   </div>
 
-  <div class="lightbox" id="lightbox" onclick="cerrarImagen()" role="dialog" aria-modal="true" aria-label="Vista ampliada">
-    <button type="button" class="lightbox-close" onclick="cerrarImagen()" aria-label="Cerrar">×</button>
+  <div class="lightbox" id="lightbox" onclick="cerrarImagen()" role="dialog" aria-modal="true" aria-label="Vista ampliada" data-i18n-aria="lightboxAria">
+    <button type="button" class="lightbox-close" onclick="cerrarImagen()" aria-label="Cerrar" data-i18n-aria="closeAria">×</button>
     <img id="lightbox-img" src="" alt="">
   </div>
 
   <script>
     (function () {
+      var I18N = {
+        es: {
+          title: 'MediaFlow Local (Android) — Cómo instalar',
+          navAria: 'Navegación',
+          backLink: '← Addons de 01xKeven',
+          pill: 'Android · Gratis · Sin PC',
+          logoAlt: 'Logo de MediaFlow Local',
+          subtitle: 'Tu propio proxy desde el celular',
+          lead: 'Convierte tu Android en tu propio MediaFlow con un solo botón, gratis y sin necesidad de PC.',
+          feat1: 'Hace que los enlaces <strong>Externo</strong> se reproduzcan directo en Stremio (aún pueden salir algunos como Externo).',
+          feat2: 'Te da una <strong>URL fija</strong> que nunca cambia: solo configuras Multi Bridge una vez.',
+          feat3: 'Una vez activo en tu celular, sirve en <strong>todos tus dispositivos</strong> con esa misma URL.',
+          downloadBtn: '📲 Descargar APK',
+          downloadNote: 'Descarga la última versión desde GitHub',
+          stepsTitle: 'Instalación en 2 pasos',
+          step1: 'Abre la app, pulsa <strong>Activar MediaFlow</strong> y permite quitar el ahorro de batería.',
+          step1Aria: 'Ampliar captura de MediaFlow Local',
+          step1Alt: 'MediaFlow Local activo en Android con la URL fija y contraseña',
+          step2: 'Copia la URL fija y la contraseña, pégalo en los ajustes o página del addon y pulsa <strong>Instalar en Stremio</strong>.',
+          step2Aria: 'Ampliar captura de configuración en Multi Bridge',
+          step2Alt: 'Configuración de MediaFlow en Multi Bridge',
+          notice: 'Mantén el celular conectado a internet mientras la uses.',
+          supportText: '<strong>¿Te sirve MediaFlow Local?</strong> Puedes apoyar el proyecto gratis abriendo un anuncio patrocinado o ir directo a la descarga.',
+          supportBtn: 'Apoyar con anuncio',
+          goDownloadBtn: '📲 Ir a descarga',
+          footerLeft: 'MediaFlow Local para Android',
+          footerLink: 'Ver última versión en GitHub →',
+          lightboxAria: 'Vista ampliada',
+          closeAria: 'Cerrar'
+        },
+        en: {
+          title: 'MediaFlow Local (Android) — How to install',
+          navAria: 'Navigation',
+          backLink: "← 01xKeven's Addons",
+          pill: 'Android · Free · No PC',
+          logoAlt: 'MediaFlow Local logo',
+          subtitle: 'Your own proxy from your phone',
+          lead: 'Turn your Android phone into your own MediaFlow proxy with one tap — free and no PC needed.',
+          feat1: 'Plays <strong>external</strong> links directly inside Stremio (some links may still open externally).',
+          feat2: 'Gives you a <strong>fixed URL</strong> that never changes — or use instant <strong>Local only</strong> mode.',
+          feat3: 'Once active on your phone, it works on <strong>all your devices</strong> with the same URL.',
+          downloadBtn: '📲 Download APK',
+          downloadNote: 'Download the latest release from GitHub',
+          stepsTitle: '2-step setup',
+          step1: 'Open the app, tap <strong>Start MediaFlow</strong>, and allow disabling battery optimization.',
+          step1Aria: 'Enlarge MediaFlow Local screenshot',
+          step1Alt: 'MediaFlow Local running on Android with fixed URL and password',
+          step2: "Copy the fixed URL and password, paste them into your addon's settings, and tap <strong>Install in Stremio</strong>.",
+          step2Aria: 'Enlarge addon setup screenshot',
+          step2Alt: 'MediaFlow setup in Stremio addon settings',
+          notice: 'Keep your phone connected to the internet while using it.',
+          supportText: '<strong>Find MediaFlow Local useful?</strong> Support the project for free by opening a sponsored ad, or go straight to the download.',
+          supportBtn: 'Support with an ad',
+          goDownloadBtn: '📲 Go to download',
+          footerLeft: 'MediaFlow Local for Android',
+          footerLink: 'View latest release on GitHub →',
+          lightboxAria: 'Enlarged view',
+          closeAria: 'Close'
+        }
+      };
+
+      var currentLang = 'en';
+
+      function detectLang() {
+        try {
+          var q = new URLSearchParams(window.location.search).get('lang');
+          if (q === 'es' || q === 'en') return q;
+          var saved = localStorage.getItem('mf_lang');
+          if (saved === 'es' || saved === 'en') return saved;
+        } catch (e) {}
+        var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+        for (var i = 0; i < langs.length; i++) {
+          if (/^es\b/i.test(langs[i] || '')) return 'es';
+        }
+        return 'en';
+      }
+
+      window.t = function (key) {
+        return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || '';
+      };
+
+      function applyLang(lang) {
+        currentLang = (lang === 'es') ? 'es' : 'en';
+        var dict = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = dict.title;
+
+        document.querySelectorAll('[data-i18n]').forEach(function (node) {
+          var key = node.getAttribute('data-i18n');
+          if (dict[key] !== undefined) node.textContent = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach(function (node) {
+          var key = node.getAttribute('data-i18n-html');
+          if (dict[key] !== undefined) node.innerHTML = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-aria]').forEach(function (node) {
+          var key = node.getAttribute('data-i18n-aria');
+          if (dict[key] !== undefined) node.setAttribute('aria-label', dict[key]);
+        });
+        document.querySelectorAll('[data-i18n-alt]').forEach(function (node) {
+          var key = node.getAttribute('data-i18n-alt');
+          if (dict[key] !== undefined) node.setAttribute('alt', dict[key]);
+        });
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+        });
+      }
+
+      window.setLang = function (lang) {
+        try { localStorage.setItem('mf_lang', lang); } catch (e) {}
+        applyLang(lang);
+      };
+
+      applyLang(detectLang());
+
       function el(id) { return document.getElementById(id); }
 
       window.abrirImagen = function (src, alt) {
